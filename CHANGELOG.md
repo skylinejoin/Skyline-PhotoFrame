@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 — Metadata, resource guards and cooperative cancellation / 元数据、资源保护与协作式取消
+- 原图 EXIF 优先，同文件 LibRaw 补缺；显式参考 NEF 仅填补允许的缺失拍摄参数，避免跨来源组合；文件头读取有界。
+- 启用普通图像尺寸预检、输入文件/队列上限、解码像素预算及输出大小预检；不承诺硬内存隔离。
+- 支持导出协作式取消：已提交照片不回滚、尚未提交的输出尝试清理。Android 15 真机验证第二张写入时取消及后续 JPEG/RAW 流程；不保证所有 SAF provider 的删除行为。
+- 保持 LibRaw 0.22.1 三个 RAW 解码资源及 GPL 对应源码不变，明确 sRGB 原色和默认 gamma 曲线区别。
+- Original-image metadata takes priority; bounded input/decode/output guards and cooperative export cancellation protect processing while retaining committed outputs. Scope and limits: TEST_REPORT.md.
+
+
 ## 1.0.0 — Independent Android release line / 独立发布线
 - 以此前 Android 1.0.1 移植为基线，独立名称、图标、应用标识与版本线；保留上游 GPL-3.0 署名与许可证。
 - 修复窄屏下长标题造成的内容裁切，预览、编辑及保存按钮自适应屏宽。

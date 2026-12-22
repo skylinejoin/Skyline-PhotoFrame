@@ -1,6 +1,7 @@
 import { renderFrame } from './frame'
 import { cameraCaptionValues, photoColorProfile, readCameraTags } from './camera-metadata'
-import { createRawExportSession, discardPreviewSource, isRaw } from './raw'
+import { createRawExportSession, discardPreviewSource, isRaw, checkPreviewAbort } from './raw'
+import { acceptQueue, MiB } from './resource-policy'
 import { applyCaptionPreset, captionConfig, captionEditorState, defaultCaptionPreset, resetCaptionSettings,
   selectCaptionEditorState, setCaptionBusy, snapshotCaptionPreset, startCaptionEditors } from './caption-settings'
 import { createCropEditor } from './crop-editor'
@@ -9,7 +10,7 @@ import { cameraBrands, cameraLogoFile } from './camera-brands'
 import { filmGroups, filmLabels } from './film-stocks'
 import { createRangeControls } from './range-controls'
 import { createPresets } from './presets'
-import { downloadFile, streamFile } from './file-output'
+import { downloadFile, writeNativePhoto } from './file-output'
 import { exportFormats, exportSizes } from './export-formats'
 import { telemetryFields } from './telemetry'
 import { logGroups } from './log-profiles'
@@ -150,6 +151,8 @@ let readingReference = false
 let returnToFullscreen = false
 let exportSelection
 let exportProgress
+let exportController
+let lastQueueAdmission
 let recentExport
 let pendingImportPreview
 let workResult
@@ -638,6 +641,9 @@ function refreshWorkProgress() {
     value: pendingImportPreview.result ? 0.99 : undefined,
     waiting: true,
   }
+  const cancel = get('cancel-active-export')
+  cancel.hidden = !exportController
+  cancel.disabled = !!exportController?.signal.aborted
   showWork(exportProgress || shareProgress || previewProgress || workResult)
 }
 
@@ -668,26 +674,24 @@ function finishImportPreview(failed = false) {
     result.message + (failed ? ' · 首张预览失败' : ''), failed || result.failed)
 }
 
-async function writePhoto(name, blob, onProgress) {
+async function writePhoto(name, blob, onProgress, signal) {
+  checkPreviewAbort(signal)
+  if (blob.size > 160 * MiB) throw new Error('成图超过 160 MB 保存上限，请选择较小尺寸')
   const bridge = window.SkylinePhotoFrameAndroid
   if (!bridge) {
     downloadFile(blob, name)
     return
   }
-  if (!bridge.beginSave(name, blob.type)) throw new Error('无法在输出位置创建文件')
-  try {
-    await streamFile(blob, bridge, onProgress)
-  } catch (error) {
-    bridge.cancelSave()
-    throw error
-  }
+  await writeNativePhoto(name, blob, bridge, onProgress, signal)
 }
 
-async function prepareExport({ file, options, reference, version }, rawSession) {
+async function prepareExport({ file, options, reference, version }, rawSession, signal) {
+  checkPreviewAbort(signal)
   const key = [options.format.mime, options.exportSize.maxSide, options.quality, options.keepExif].join('/')
   if (recentExport?.file === file && recentExport.version === version
     && recentExport.reference === reference && recentExport.key === key) return recentExport.blob
-  const blob = await renderFrame(file, options, false, reference, undefined, false, rawSession)
+  const blob = await renderFrame(file, options, false, reference, signal, false, rawSession)
+  checkPreviewAbort(signal)
   if (blob.size <= 8 * 1024 * 1024 && frameVersion(file) === version) {
     recentExport = { file, version, reference, key, blob }
   }
@@ -698,6 +702,8 @@ async function savePhotos(list) {
   if (!list.length || saving || readingReference) return
   const jobs = list.map(file => ({ file, options: getOptions(file), reference: references.get(file)?.tags, version: frameVersion(file) }))
   saving = true
+  const controller = new AbortController()
+  exportController = controller
   exportProgress = { label: '导出进度', message: '准备导出 ' + list.length + ' 张…',
     value: list.length > 1 ? 0 : undefined, max: list.length, waiting: true }
   refreshWorkProgress()
@@ -711,9 +717,10 @@ async function savePhotos(list) {
   }
   let successes = 0
   let lastError = ''
-  const rawSession = createRawExportSession()
+  const rawSession = createRawExportSession(controller.signal)
   try {
     for (const [index, job] of jobs.entries()) {
+      if (controller.signal.aborted) break
       const { file, options } = job
       if (!isRaw(file)) rawSession.dispose()
       const next = jobs[index + 1]
@@ -723,7 +730,7 @@ async function savePhotos(list) {
       exportProgress.waiting = true
       refreshWorkProgress()
       try {
-        const blob = await prepareExport(job, rawSession)
+        const blob = await prepareExport(job, rawSession, controller.signal)
         const basename = Array.from(file.name.replace(/\.[^.]+$/, '')).slice(0, 52).join('') || '照片'
         status.textContent = `正在写入 ${index + 1}/${list.length}…`
         exportProgress.message = status.textContent
@@ -735,10 +742,11 @@ async function savePhotos(list) {
           if (progress === exportProgress.value) return
           exportProgress.value = progress
           refreshWorkProgress()
-        })
+        }, controller.signal)
         results.set(file, { ok: true })
         successes++
       } catch (error) {
+        if (controller.signal.aborted || error.name === 'AbortError') { controller.abort(); break }
         lastError = error.message || '保存失败'
         results.set(file, { ok: false, error: lastError })
       }
@@ -749,13 +757,14 @@ async function savePhotos(list) {
     rawSession.dispose()
   }
   const location = window.SkylinePhotoFrameAndroid ? window.SkylinePhotoFrameDirectory.outputLabel() : '下载'
-  status.textContent = lastError
+  status.textContent = controller.signal.aborted ? `导出已取消，已保存 ${successes}/${list.length} 张；已完成文件保留` : lastError
     ? `已保存 ${successes}/${list.length} 张。 ${lastError}`
     : `已保存 ${successes} 张 · ${location}`
   saving = false
+  exportController = undefined
   exportProgress = undefined
   pendingImportPreview = undefined
-  completeWork('导出结果', status.textContent, Boolean(lastError))
+  completeWork('导出结果', status.textContent, Boolean(lastError) || controller.signal.aborted)
   drawStrip()
   updateControls()
   if (!ready && showPreview()) {
@@ -786,20 +795,23 @@ startCaptionEditors((config, assetsChanged) => {
   if (!saving && files.length && (assetsChanged || owner === files[selected])) queuePreview()
 })
 
+get('cancel-active-export').addEventListener('click', () => {
+  if (!exportController || exportController.signal.aborted) return
+  exportController.abort()
+  if (exportProgress) {
+    exportProgress.message = '正在取消导出…'
+    refreshWorkProgress()
+  }
+})
+
 function isPhotoFile(file) {
   return isRaw(file) || (file.type.startsWith('image/') && file.type !== 'image/svg+xml')
     || /\.(jpe?g|png|webp|avif|gif|bmp|tiff?|heic|heif)$/i.test(file.name)
 }
 
 function selectFiles(chosen, { focus = true, autoExport = get('auto-export').checked, style = currentPhotoStyle(), shared = false } = {}) {
-  const fileKey = file => JSON.stringify([file.name, file.size, file.lastModified])
-  const seen = new Set(files.map(fileKey))
-  const unique = chosen.filter(file => {
-    const key = fileKey(file)
-    if (seen.has(key)) return false
-    seen.add(key)
-    return true
-  })
+  lastQueueAdmission = acceptQueue(files, chosen, isRaw)
+  const unique = lastQueueAdmission.accepted
   if (!unique.length) return 0
   for (const file of unique) storePhotoStyle(file, style)
   if (focus && !autoExport && showPreview()) {
@@ -838,7 +850,8 @@ function selectLocalPhotos(chosen) {
   }
   if (!shareImport && !importingShare) showShareFeedback('')
   const count = selectFiles(photos)
-  if (!count) completeWork('照片导入结果', '这些照片已经在队列里')
+  if (lastQueueAdmission.rejected) showShareFeedback('有 ' + lastQueueAdmission.rejected + ' 张超出单文件或队列预算，未导入。已接收的照片仍保留。')
+  if (!count) completeWork('照片导入结果', lastQueueAdmission.rejected ? '照片超出导入预算' : '这些照片已经在队列里', !!lastQueueAdmission.rejected)
   else if (!pendingImportPreview && !saving) completeWork('照片导入结果', '已导入 ' + count + ' 张')
 }
 
@@ -879,12 +892,14 @@ async function importSharedPhotos() {
       if (!shareImport) continue
       shareImport.processed = update.processed
       if (update.photo) {
-        shareImport.received++
-        if (shareImport.autoExport) shareImport.photos.push(update.photo)
-        else if (selectFiles([update.photo], {
+        if (shareImport.autoExport) {
+          const { accepted } = acceptQueue([...files, ...shareImport.photos], [update.photo], isRaw)
+          if (accepted.length) { shareImport.photos.push(update.photo); shareImport.received++ }
+        } else if (selectFiles([update.photo], {
           focus: !shareImport.added || !files.length, autoExport: false, style: shareImport.style, shared: true,
         })) {
           shareImport.added = true
+          shareImport.received++
         }
       }
       if (update.phase === 'finish') {

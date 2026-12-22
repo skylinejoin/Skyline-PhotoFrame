@@ -2,8 +2,8 @@
 
 [简体中文](README.md) | **English**
 
-> **Android 1.0.0 independent release** · GPL-3.0 · Android 10+
-> This is an independently maintained, unofficial open-source port and derivative, not the official Yiyin mobile app. Download the production-signed APK and checksum from [GitHub Releases](https://github.com/skylinejoin/Skyline-PhotoFrame/releases).
+> **Android 1.0.1 independent release line** · GPL-3.0 · Android 10+
+> This is an independently maintained, unofficial open-source port and derivative, not the official Yiyin mobile app. Production-signed APK and checksums are version-specific on [GitHub Releases](https://github.com/skylinejoin/Skyline-PhotoFrame/releases). v1.0.1 introduces metadata precedence, resource guards and cooperative export cancellation; core device acceptance is documented in TEST_REPORT.md.
 
 Skyline PhotoFrame is a local Android photo-framing and camera-metadata watermarking tool for photographers. Select camera photos and preview, design frames, lay out EXIF metadata, crop and batch-export on your phone without needing desktop software for every step. It supports local importing and decoding of multiple camera RAW families, including Nikon NEF, Canon CR2/CR3, Sony ARW, Fujifilm RAF and DNG (subject to LibRaw capabilities and actual verification), as well as Android's native gallery, files and sharing workflow.
 
@@ -13,18 +13,18 @@ Skyline PhotoFrame is an independently maintained, unofficial Android port and d
 
 | Project item | Status |
 |---|---|
-| Public source | 1.0.0 independent release |
-| Android native and frontend build | Offline build passed on Windows |
+| Public source | 1.0.1 independent release line |
+| Android native and frontend build | v1.0.1 cloud Android SDK 35 / JDK21 / Vite build passed; Windows Node regressions and frontend build passed |
 | Independent Android application ID | io.github.skylinejoin.photoframe |
-| Signed APK and app stores | Independent production signature; see Releases. No app-store listing. |
-| Physical-device tests | Android 15: installation, startup, layout, pinch zoom, JPG/PNG/WebP and DNG, NEF, CR3, ARW export passed; see test report for scope. |
+| Signed APK and app stores | See matching release assets for production signature and checksum. No app-store listing. |
+| Physical-device tests | Android 15: v1.0.1 isolated test candidate passed JPG batches, cancellation retaining completed output, NEF/CR3/ARW exports; layout, pinch zoom, PNG/WebP and DNG are historical v1.0.0 evidence. |
 | Upstream and license | GPL-3.0, original attribution retained |
 | Target Android | Android 10 (API 29) and later; build target API 35 |
 
 ## Features
 
 - **Local import:** Android system file picker; JPEG, PNG, WebP and multiple RAW families. Camera and RAW compression compatibility depends on LibRaw.
-- **RAW workflow:** prefers embedded JPEG for RAW preview; half-resolution decoding when necessary. Final rendering uses full-resolution LibRaw WASM decoding, camera white balance and sRGB conversion.
+- **RAW workflow:** prefers embedded JPEG for RAW preview; half-resolution decoding when necessary. Final rendering uses full-resolution LibRaw WASM decoding, camera white balance, sRGB output primaries/gamut, and LibRaw’s default tone curve (not a strict IEC sRGB transfer function or full ICC color management).
 - **Frames and watermarks:** Canvas composites the photo, background and available EXIF fields (camera, lens, focal length, aperture, shutter speed, ISO). Supports text templates, signatures, dates, film-style presentation and cropping.
 - **Batch processing:** saves settings per photo, provides batch rendering/export queues and progress. Sequential RAW processing can reuse an initialized decoder Worker.
 - **Image preview zoom:** focal pinch zoom from 1× to 5×, pan while zoomed, and 1× reset. Output pixels and editing parameters do not change.
@@ -34,7 +34,7 @@ Skyline PhotoFrame is an independently maintained, unofficial Android port and d
 
 ## Quick start
 
-Source and signed APKs are available for matching versions on GitHub Releases. The current release has migrated to a rebuildable single-threaded WASM implementation based on LibRaw 0.22.1. Corresponding-source rebuild verification compared individual objects and hashes of all three decoder assets; physical RAW acceptance was completed. The production APK uses this project's independent RSA signature; see TEST_REPORT.md for verification details. Start with [test evidence](TEST_REPORT.md), [origin and copyright](COPYRIGHT.md) and [third-party notices](THIRD_PARTY_NOTICES.md). With the Android SDK you can build an independent unsigned APK on Windows.
+Source and signed APKs are available for matching versions on GitHub Releases. The current release has migrated to a rebuildable single-threaded WASM implementation based on LibRaw 0.22.1. Corresponding-source rebuild verification compared individual objects and hashes of all three decoder assets; physical RAW acceptance was completed. The historical v1.0.0 production APK uses this project's independent RSA signature; see matching release assets for v1.0.1 signing and verification details. Start with [test evidence](TEST_REPORT.md), [origin and copyright](COPYRIGHT.md) and [third-party notices](THIRD_PARTY_NOTICES.md). With the Android SDK you can build an independent unsigned APK on Windows.
 
 ### Installation and build
 
@@ -61,7 +61,7 @@ Output: `android/.build/skyline-photoframe-review-unsigned.apk`. The build scrip
 
 1. Select an authorized photo or RAW file.
 2. Choose the frame style, background, metadata template and signature; preview the result.
-3. Select output format, quality, dimensions and whether to retain readable EXIF according to your use.
+3. Select output format, quality, dimensions and whether to retain common readable EXIF according to your use. A reference NEF fills missing camera fields only, never overwriting existing JPG values or injecting reference location data.
 4. Save one photo or batch-export multiple photos to the Android gallery or chosen directory.
 5. Inspect actual pixel dimensions, orientation, metadata and quality; keep the originals.
 
@@ -73,7 +73,7 @@ flowchart TD
   B --> C{"JPEG or RAW"}
   C -->|JPEG| D["Image preview"]
   C -->|RAW| E["NEF/NRW embedded preview or LibRaw WASM Worker"]
-  E --> F["Final render: full-resolution decode / sRGB"]
+  E --> F["Final render: full-resolution decode / sRGB primaries + LibRaw tone curve"]
   D --> G["Canvas framing and EXIF layout"]
   F --> G
   G --> H["JPEG / PNG / WebP encoding"]
@@ -86,11 +86,11 @@ MainActivity manages WebView and the native bridge. GalleryWriter, OutputDirecto
 
 ### 2. RAW decode and preview
 
-raw.js uses LibRaw 0.22.1 WASM (Emscripten 4.0.10, single-threaded Worker) via an independent C++/JavaScript wrapper; the older rawconvert-wasm has been removed. NEF/NRW preview prefers embedded JPEG; other RAW files or those without previews use half-resolution decoding. Final rendering decodes full-size 8-bit RGB. Each file load constructs a fresh LibRaw instance to isolate state. This is a developed-image rendering workflow, not watermarking camera sensor RAW data or a camera-specific RAW writer. Full-resolution decoding remains subject to output-size caps and color transformation.
+raw.js uses LibRaw 0.22.1 WASM (Emscripten 4.0.10, single-threaded Worker) via an independent C++/JavaScript wrapper; the older rawconvert-wasm has been removed. NEF/NRW preview prefers embedded JPEG; other RAW files or those without previews use half-resolution decoding. Final rendering decodes full-size 8-bit RGB. Each file load constructs a fresh LibRaw instance to isolate state. This is a developed-image rendering workflow, not watermarking camera sensor RAW data or a camera-specific RAW writer. Full-resolution decoding remains subject to output-size caps and color transformation. v1.0.1 preserves LibRaw’s default gamma parameters 0.45/4.5 for the original pixel appearance; this is not a claim of strict sRGB transfer.
 
 ### 3. EXIF and frame rendering
 
-ExifReader and upstream shared EXIF formatting, default templates and text-rendering modules handle metadata extraction and layout. Android adds camera-information mapping, cropping, state and interaction logic. Canvas composites the resulting photo and frame.
+ExifReader and upstream shared EXIF formatting, default templates and text-rendering modules handle metadata extraction and layout. Android adds camera-information mapping, cropping, state and interaction logic. Canvas composites the resulting photo and frame. v1.0.1 reads at most the first 12 MiB (tries 2 MiB and then a larger bounded read, retaining earlier fields if the later parse fails), not the entire metadata file. Original-image fields take priority, same-file LibRaw metadata fills missing values, and an explicitly matched NEF fills only allowed missing camera fields. Reference GPS, telemetry and color-profile data are not imported. Export EXIF is a rewritten whitelist of common fields, not preservation of complete original EXIF, MakerNote, location, ICC, thumbnails or every timestamp field.
 
 ### 4. Output formats and quality
 
@@ -102,6 +102,13 @@ ExifReader and upstream shared EXIF formatting, default templates and text-rende
 | NEF / DNG | RAW input and separate originals | No native RAW output |
 
 High-quality mode caps the long edge at 9,000 pixels and total area at 36,000,000 pixels; sharing mode caps the long edge at 2,048 pixels. Actual results depend on the original, framing, cropping and available device resources.
+
+### 5. v1.0.1 resource and cancellation guards
+
+- Per-source input limit: RAW 192 MiB, raster 120 MiB; queue limit 80 images and 768 MiB. Excess files are not admitted, previously accepted files remain. Android’s temporary share cache has separate existing limits.
+- Before browser decoding, check dimensions in JPEG, PNG, WebP and recognized GIF/BMP headers within at most 4 MiB. Reject unrecognized/malformed headers; convert other raster formats such as HEIF/AVIF/TIFF to JPG/PNG/WebP first. GIF/BMP decoding still depends on WebView support. Camera RAW does not use the raster header guard.
+- Decoded pixel budget: 24 MP when reported device memory is at most 2 GB (6000×4000 camera photos fit), 64 MP for at least 8 GB, 48 MP otherwise or when unknown. The existing 80 MP RAW source hard cap remains; half-resolution previews check estimated pixels and then actual decoded output. Full-resolution rendering of very large sources may reject instead of silently reducing quality. Reducing export dimensions alone cannot prevent earlier source decoding memory use; resize a raster source first or use a device with more memory. Budgets are heuristic safeguards, not a guaranteed memory limit or exhaustive malformed-image defense.
+- Export cancellation is cooperative: abort RAW Worker requests or stop at asynchronous render/write boundaries. Committed files remain; native cancellation attempts to clean the pending incomplete file. Arbitrary SAF providers can refuse deletion and abrupt process termination can leave incomplete files; no all-or-nothing batch rollback or instant interruption of synchronous Canvas is promised.
 
 ## Repository layout
 
@@ -135,26 +142,28 @@ Public release-candidate tests on December 22, 2026: 22 Node syntax checks passe
 
 **New decoder comparison (cloud Node Worker, not phone performance):** seven inputs decoded successfully at both full and half resolution. Full-resolution RGB outputs for synthetic DNG, Canon CR2/CR3, Nikon NEF and Sony ARW were byte-identical to the old decoder. Across three repeats per condition, 4/5 samples had lower median total time (ARW increased approximately 20%); peak process RSS fell approximately 12–25% across all five. See [test evidence](TEST_REPORT.md); this does not generalize to every camera or device.
 
+**The results above are historical v1.0.0 acceptance.** New v1.0.1 evidence: Windows Node 24.21.0 regressions 14/14 and Vite 146 modules; Android 15 isolated test candidate passed single JPEG and 24 MP JPEG batch export, cancellation while writing item 2/2 (first committed file SHA-256 identical to normal output; second absent from test directory and media library), subsequent single Nikon NEF and Canon CR3 + Sony ARW batch export. All seven pulled outputs decoded as RGB and contained EXIF. Physical SAF picker/provider deletion, real reference-NEF precedence, extreme memory pressure and complete EXIF fields were not verified. See [candidate fix report](FIX_CANDIDATE_REPORT.md).
+
 **Unverified capabilities are not reported as passed.** Further tests remain:
 
 - wider Android device, screen-size and visual-regression coverage;
 - other camera models and RAW compression modes, EXIF orientation and complete field preservation;
-- large files, corrupted RAW, memory pressure, interrupted exports and cancellation;
-- multi-photo queues, revoked directory permissions, gallery and system sharing;
+- large files, corrupted RAW, extreme memory pressure, other cancellation stages and SAF provider cleanup;
+- longer multi-photo queues, revoked directory permissions, physical chooser and system sharing;
 - broader installation, upgrade and signing compatibility across devices.
 
 ## Troubleshooting
 
 - Unsigned APK cannot be installed: it is a build-verification artifact and requires independent test signing.
 - RAW cannot be opened: check camera model, compression and LibRaw support. Not every RAW format has been physically tested.
-- Large-image processing fails: reduce output dimensions and avoid too many simultaneous high-resolution images; maximum size is not guaranteed on all devices.
+- Large-image processing fails: reduce source pixel dimensions or use a device with more memory. Reducing export dimensions only reduces output canvas/encoding memory and does not necessarily reduce source decode memory. Avoid excessive queued high-resolution files and other app usage.
 - Missing metadata: inspect the original for missing or unparseable fields. Frame text does not prove complete original EXIF.
 - Do not overwrite original photos, use unauthorized logos or treat this project as the official Yiyin application.
 
 ## Roadmap
 
 1. v1.0.0 has completed independent production APK, corresponding-source rebuild verification and listed physical-device acceptance.
-2. Expand camera formats, Android devices, EXIF orientation and batch regression scenarios.
+2. v1.0.1 adds metadata precedence, resource preflight and cooperative cancellation with scoped core acceptance. Expand camera formats, Android devices, EXIF orientation and batch regression scenarios.
 3. Guide future versions with measured quality, memory and compatibility evidence; do not claim unverified capabilities or performance.
 
 ## License and disclaimer

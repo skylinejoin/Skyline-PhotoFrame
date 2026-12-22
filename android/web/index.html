@@ -223,7 +223,7 @@
       <div class="grid checks">
         <label><input id="preview-enabled" type="checkbox" checked> 实时预览</label>
         <label><input id="auto-export" type="checkbox"> 选图后快速输出</label>
-        <label><input id="keep-exif" type="checkbox" checked> 保留照片信息（EXIF）</label>
+        <label><input id="keep-exif" type="checkbox" checked> 保留常用拍摄参数（EXIF）</label>
       </div>
       <button id="edit-preview-height" class="plain-button settings-option portrait-only" type="button">
         <span>展开时的预览高度</span><span id="preview-height-summary">43%</span>
@@ -269,7 +269,7 @@
             <p class="hint">在「水印 → 相机标志和拍摄信息」可自动显示品牌，也可手选品牌、上传 Logo、填写机型和选择胶卷。开启「显示拍摄日期和时间」会把原片记录的时间印在照片上，缺少原片时间的照片留空。「水印 → 签名」可单独填写签名文字。</p>
           </details>
           <details><summary>RAW、导出格式和拍摄信息</summary>
-            <p class="hint">「选照片或 RAW」可直接打开支持的 RAW 原片。保存栏可选 JPG、PNG 或 WebP。「保留照片信息（EXIF）」用于把原片的常用拍摄参数写入成图。后期 JPG 还可配对 Nikon NEF 补回拍摄信息。</p>
+            <p class="hint">「选照片或 RAW」可直接打开支持的 RAW 原片。保存栏可选 JPG、PNG 或 WebP。「保留常用拍摄参数（EXIF）」用于把原片的常用拍摄参数写入成图。后期 JPG 还可配对 Nikon NEF，仅补缺失的常用拍摄参数；不会覆盖 JPG 已有字段。位置等信息不会从参考文件补入。</p>
           </details>
           <details><summary>批量导入和导出</summary>
             <p class="hint">一次可以选多张照片或 RAW。每张照片保留自己的印框和裁切，点「选择」可勾选后一起导出。需要统一样式时用「印框 → 统一全部照片的印框」。较小的成图可以在「设置 → 预览与输出」选择分享尺寸。</p>
@@ -291,7 +291,10 @@
       </dl>
       <section class="version-history" aria-labelledby="changelog-title">
         <h3 id="changelog-title">开发日志</h3>
-        <details open><summary>1.0.0 · Skyline PhotoFrame 独立首版</summary>
+        <details open><summary>1.0.1 · EXIF、资源保护与导出取消</summary>
+          <p>原图 EXIF 优先，参考 NEF 只补缺失字段；限制输入、解码和导出资源，新增协作式导出取消，保留已完成文件。</p>
+        </details>
+        <details><summary>1.0.0 · Skyline PhotoFrame 独立首版</summary>
           <p>独立名称、图标、包名和版本线；继承 RAW、EXIF、水印与批处理。修复窄屏裁切，新增图片预览定位双指缩放、拖动和复位。</p>
         </details>
         <details><summary>历史里程碑 C · 批量处理与稳定性</summary>
@@ -379,6 +382,7 @@
       <div class="work-heading">
         <div class="work-copy" role="status"><strong id="work-title"></strong><span id="work-detail"></span></div>
         <span id="work-percent" class="work-percent" aria-hidden="true"></span>
+        <button id="cancel-active-export" class="plain-button" type="button" hidden>取消导出</button>
       </div>
       <div class="work-track" aria-hidden="true">
         <span class="work-fill"></span><span class="work-sweep"></span>

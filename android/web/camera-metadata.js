@@ -3,11 +3,12 @@ import { ExifFormat } from '@common/modules/exif-format'
 import { cameraBrandIds } from './camera-brands'
 import { readTelemetry } from './telemetry'
 import { recordedLog } from './log-profiles'
+import { readBoundedMetadata } from './metadata-policy'
+export { mergeCameraTags } from './metadata-policy'
 
 export { photoColorProfile } from './log-profiles'
 
 const cache = new WeakMap()
-const MAX_METADATA_BYTES = 12 * 1024 * 1024
 
 function nikonMakerIso(value) {
   if (!Array.isArray(value) || value.length < 20
@@ -36,32 +37,23 @@ function nikonMakerIso(value) {
 }
 
 async function readTags(file) {
-  for (const length of [2 * 1024 * 1024, MAX_METADATA_BYTES]) {
-    try {
-      const bytes = await file.slice(0, length).arrayBuffer()
-      const { exif, xmp, gps, makerNotes } = ExifReader.load(bytes, { expanded: true })
-      const profile = recordedLog(exif, xmp, makerNotes)
-      if (profile || (exif && (Object.keys(exif).length > 0 || length >= file.size))) {
-        const { MakerNote, ...tags } = exif || {}
-        if (profile) tags.RecordedColorProfile = { value: profile, description: profile }
-        if (!cameraIso(tags) && /nikon/i.test(textValue(tags.Make))) {
-          const iso = nikonMakerIso(MakerNote?.value)
-          if (iso) {
-            tags.ISOSpeedRatings = { value: Math.min(65535, iso), description: String(iso) }
-            if (iso > 65535) {
-              tags.SensitivityType = { value: 2, description: 'Recommended Exposure Index' }
-              tags.RecommendedExposureIndex = { value: iso, description: String(iso) }
-            }
-          }
+  return readBoundedMetadata(file, bytes => {
+    const { exif, xmp, gps, makerNotes } = ExifReader.load(bytes, { expanded: true })
+    const profile = recordedLog(exif, xmp, makerNotes)
+    const { MakerNote, ...tags } = exif || {}
+    if (profile) tags.RecordedColorProfile = { value: profile, description: profile }
+    if (!cameraIso(tags) && /nikon/i.test(textValue(tags.Make))) {
+      const iso = nikonMakerIso(MakerNote?.value)
+      if (iso) {
+        tags.ISOSpeedRatings = { value: Math.min(65535, iso), description: String(iso) }
+        if (iso > 65535) {
+          tags.SensitivityType = { value: 2, description: 'Recommended Exposure Index' }
+          tags.RecommendedExposureIndex = { value: iso, description: String(iso) }
         }
-        return { ...tags, ...readTelemetry(tags, xmp, gps) }
       }
-    } catch {
-      // Some larger files put their EXIF directory outside the first read.
     }
-    if (length >= file.size) break
-  }
-  return {}
+    return { ...tags, ...readTelemetry(tags, xmp, gps) }
+  })
 }
 
 export function readCameraTags(file) {

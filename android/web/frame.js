@@ -1,7 +1,7 @@
 import { getDefTemp } from '@common/const/def-temps'
 import { TextTool } from '@web/modules/text-tool'
 import { loadImage } from '@web/util/util'
-import { attachCameraExif, cameraSourceValues, captureTimestamp, photoColorProfile, readCameraTags, tagsFromRaw } from './camera-metadata'
+import { attachCameraExif, cameraSourceValues, captureTimestamp, mergeCameraTags, photoColorProfile, readCameraTags, tagsFromRaw } from './camera-metadata'
 import { checkPreviewAbort, openPhoto } from './raw'
 import { ensureCaptionFonts } from './caption-settings'
 import { cameraIdentity, cameraMark, drawCameraMark } from './camera-mark'
@@ -213,7 +213,7 @@ export async function renderFrame(file, options, preview = false, referenceTags,
       image = cropped
       checkPreviewAbort(signal)
     }
-    const tags = { ...tagsFromRaw(metadata), ...originalTags, ...referenceTags }
+    const tags = mergeCameraTags(originalTags, tagsFromRaw(metadata), referenceTags)
     const sourceRatio = image.width / image.height
     const ratio = options.ratio === 'custom' ? options.customRatio
       : options.ratio === 'auto-landscape' ? Math.max(sourceRatio, 1 / sourceRatio)

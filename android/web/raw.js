@@ -2,15 +2,13 @@ import workerUrl from './raw-decoder/dist/worker.js?url'
 import coreUrl from './raw-decoder/dist/raw-core.js?url'
 import wasmUrl from './raw-decoder/dist/raw-core.wasm?url'
 import { readNefPreview } from './nef-preview'
-import { jpegSize } from './jpeg-size'
 import { readCameraTags } from './camera-metadata'
+import { maxRawBytes, maxRawSourcePixels, checkedPixels, decodedPixelLimit, preflightRaster } from './resource-policy'
 
 const previewCache = new Map()
 const previewCacheLimit = 7
 const previewCacheBytes = 28 * 1024 * 1024
 const previewEdge = 1400
-const maxRawBytes = 192 * 1024 * 1024
-const maxRasterBytes = 120 * 1024 * 1024
 const littleEndian = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1
 
 export function isRaw(file) {
@@ -79,12 +77,12 @@ async function initializedDecoder(signal) {
   }
 }
 
-export function createRawExportSession() {
+export function createRawExportSession(signal) {
   let raw
   return {
     hasNextRaw: false,
     async getDecoder() {
-      raw ??= await initializedDecoder()
+      raw ??= await initializedDecoder(signal)
       return raw
     },
     dispose() {
@@ -102,7 +100,11 @@ async function develop(file, halfSize, signal, session) {
   try {
     const data = await readRawBytes(file, signal)
     metadata = await raw.request({ type: 'load', data, filename: file.name }, [data])
-    if (metadata.width * metadata.height > 80_000_000) throw new Error('这张 RAW 的分辨率超过手机解码上限')
+    checkedPixels(metadata.width, metadata.height, maxRawSourcePixels)
+    // Half-resolution is only an estimate; check actual returned pixels again.
+    const budget = decodedPixelLimit(navigator.deviceMemory)
+    const factor = halfSize ? 2 : 1
+    checkedPixels(Math.ceil(metadata.width / factor), Math.ceil(metadata.height / factor), budget)
     image = await raw.request({ type: 'process', options: { halfSize, colorSpace: 'srgb',
       cameraWhiteBalance: true, highlightMode: 2,
     } })
@@ -120,7 +122,8 @@ async function develop(file, halfSize, signal, session) {
   }
   checkPreviewAbort(signal)
   const { width, height, colors, data } = image
-  if (width < 1 || height < 1 || colors < 3 || data.length !== width * height * colors) {
+  checkedPixels(width, height, decodedPixelLimit(navigator.deviceMemory))
+  if (!Number.isInteger(colors) || colors < 3 || colors > 4 || data.length !== width * height * colors) {
     throw new Error('RAW 解码返回了无效的图像')
   }
   const rgba = new ImageData(width, height)
@@ -149,6 +152,7 @@ async function orientedNefPreview(file, signal) {
   const preview = await readNefPreview(file, signal)
   checkPreviewAbort(signal)
   if (!preview) return null
+  checkedPixels(preview.width, preview.height, decodedPixelLimit(navigator.deviceMemory))
   const image = await createImageBitmap(preview.jpeg, { imageOrientation: 'none', ...smaller(preview.width, preview.height) })
   const rotation = preview.orientation
   if (rotation === 1) return image
@@ -172,28 +176,33 @@ async function orientedNefPreview(file, signal) {
   }
 }
 
-async function openRaster(file) {
-  if (file.size > maxRasterBytes) throw new Error('单张照片请小于 120 MB')
+async function openRaster(file, signal, size) {
+  if (!size) await preflightRaster(file, navigator.deviceMemory, signal)
+  checkPreviewAbort(signal)
+  let image
   try {
-    return { image: await createImageBitmap(file, { imageOrientation: 'from-image' }) }
-  } catch {
-    throw new Error('无法读取这张图片，请选择可用的 JPG、PNG、WebP 或相机 RAW')
+    image = await createImageBitmap(file, { imageOrientation: 'from-image' })
+    checkedPixels(image.width, image.height, decodedPixelLimit(navigator.deviceMemory))
+    checkPreviewAbort(signal)
+    return { image }
+  } catch (error) {
+    image?.close()
+    if (error.name === 'AbortError') throw error
+    throw new Error(image ? error.message : '无法读取这张图片，请选择可用的 JPG、PNG、WebP 或相机 RAW')
   }
 }
 
-async function scaledJpegPreview(file, signal) {
-  if (file.size > maxRasterBytes || !(file.type === 'image/jpeg' || /\.jpe?g$/i.test(file.name))) return null
-  const bytes = await file.slice(0, 192 * 1024).arrayBuffer()
-  checkPreviewAbort(signal)
-  const size = jpegSize(new DataView(bytes))
-  if (!size || Math.max(size.width, size.height) <= previewEdge) return null
+async function scaledJpegPreview(file, signal, size) {
+  if (!(file.type === 'image/jpeg' || /\.jpe?g$/i.test(file.name))
+      || Math.max(size.width, size.height) <= previewEdge) return null
   const orientation = Number((await readCameraTags(file)).Orientation?.value)
   checkPreviewAbort(signal)
   const rotates = orientation >= 5 && orientation <= 8
   const dimensions = rotates ? smaller(size.height, size.width) : smaller(size.width, size.height)
   const image = await createImageBitmap(file, { imageOrientation: 'from-image', ...dimensions })
-  if (image.width === dimensions.resizeWidth && image.height === dimensions.resizeHeight) return image
+  if (!signal?.aborted && image.width === dimensions.resizeWidth && image.height === dimensions.resizeHeight) return image
   image.close()
+  checkPreviewAbort(signal)
   return null
 }
 
@@ -205,12 +214,14 @@ async function buildPreview(file, signal) {
     })
     if (image) return { image }
   }
-  const jpeg = await scaledJpegPreview(file, signal).catch(() => {
+  const raw = isRaw(file)
+  const size = raw ? undefined : await preflightRaster(file, navigator.deviceMemory, signal)
+  const jpeg = size ? await scaledJpegPreview(file, signal, size).catch(() => {
     checkPreviewAbort(signal)
     return null
-  })
+  }) : null
   if (jpeg) return { image: jpeg }
-  const source = isRaw(file) ? await develop(file, true, signal) : await openRaster(file)
+  const source = raw ? await develop(file, true, signal) : await openRaster(file, signal, size)
   if (Math.max(source.image.width, source.image.height) <= previewEdge) return source
   try {
     checkPreviewAbort(signal)
@@ -230,7 +241,7 @@ export function discardPreviewSource(file) {
 
 export async function openPhoto(file, preview, signal, session) {
   try {
-    if (!preview) return isRaw(file) ? await develop(file, false, undefined, session) : await openRaster(file)
+    if (!preview) return isRaw(file) ? await develop(file, false, signal, session) : await openRaster(file, signal)
     const existing = previewCache.get(file)
     const source = existing ?? await buildPreview(file, signal)
     if (signal?.aborted) {

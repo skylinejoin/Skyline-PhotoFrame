@@ -221,6 +221,7 @@ dialog pre { max-height: 55vh; overflow: auto; white-space: pre-wrap; overflow-w
 .work-copy { flex-wrap: wrap; column-gap: 8px; row-gap: 2px; }
 #work-title { color: var(--ink); font-size: .9rem; }
 #work-detail { color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
+.work-heading #cancel-active-export { flex: none; min-height: 32px; font-size: .8rem; padding: 3px 7px; }
 .work-percent { flex: none; color: var(--work-color); font-size: .83rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .work-track { position: relative; height: 12px; margin-top: 5px; overflow: hidden; border-radius: 6px; background: var(--line); }
 .work-fill, .work-sweep { position: absolute; inset: 0; border-radius: inherit; background: var(--work-color); will-change: transform; }
