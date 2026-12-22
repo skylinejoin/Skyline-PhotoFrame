@@ -33,7 +33,7 @@ Skyline PhotoFrame 是面向摄影爱好者的 Android 本地照片印框与拍�
 
 ## 快速开始
 
-源码与签名 APK 通过 GitHub Releases 对应版本提供。项目已迁移为基于 LibRaw 0.22.1 的可重建单线程 WASM；已完成 LibRaw 对应源码的逐对象、三资产哈希重建验证及 RAW 真机验收；历史 v1.0.0 正式 APK 使用本项目独立 RSA 签名；v1.0.1 正式签名与校验信息以对应发布资产为准。如果只想检查项目，先查看 [测试记录](TEST_REPORT.md)、[来源与版权](COPYRIGHT.md) 和 [第三方许可](THIRD_PARTY_NOTICES.md)。若具备 Android SDK，可以在 Windows 构建独立未签名 APK。
+源码与签名 APK 通过 GitHub Releases 对应版本提供。项目已迁移为基于 LibRaw 0.22.1 的可重建单线程 WASM；已完成 LibRaw 对应源码的逐对象、三资产哈希重建验证及 RAW 真机验收；[v1.0.1 正式发行](https://github.com/skylinejoin/Skyline-PhotoFrame/releases/tag/v1.0.1) 提供使用与 v1.0.0 相同生产证书签名的 APK 及 SHA-256 校验文件；两项附件均已核验，尚未实测正式包覆盖升级。如果只想检查项目，先查看 [测试记录](TEST_REPORT.md)、[来源与版权](COPYRIGHT.md) 和 [第三方许可](THIRD_PARTY_NOTICES.md)。若具备 Android SDK，可以在 Windows 构建独立未签名 APK。
 
 ### 安装与构建
 
@@ -43,13 +43,15 @@ Skyline PhotoFrame 是面向摄影爱好者的 Android 本地照片印框与拍�
 - Android SDK Platform 35，包含 aapt2、d8、zipalign 的 Build Tools 35.0.0 或相容版本。
 - Git（获取源码），首次恢复 npm 依赖需要网络或已准备缓存。
 
-    git clone https://github.com/skylinejoin/Skyline-PhotoFrame.git
-    cd Skyline-PhotoFrame
-    cd android/web
-    npm ci --no-audit --no-fund
-    npm run build
-    cd ../..
-    .\android\build.ps1 -SdkPath $env:ANDROID_HOME -JavaHome $env:JAVA_HOME
+```powershell
+git clone https://github.com/skylinejoin/Skyline-PhotoFrame.git
+cd Skyline-PhotoFrame
+cd android/web
+npm ci --no-audit --no-fund
+npm run build
+cd ../..
+.\android\build.ps1 -SdkPath $env:ANDROID_HOME -JavaHome $env:JAVA_HOME
+```
 
 输出：android/.build/skyline-photoframe-review-unsigned.apk。该构建脚本有意不创建或读取签名密钥。此未签名构建产物不能直接安装；开发人员需使用自己的独立测试签名，再进行真机测试。不建议用任何原有商业应用或旧版签名密钥进行签名。
 
@@ -63,7 +65,7 @@ Skyline PhotoFrame 是面向摄影爱好者的 Android 本地照片印框与拍�
 
 ## 技术原理
 
-~~~mermaid
+```mermaid
 flowchart TD
   A["系统文件选择器 / Android 分享"] --> B["Java WebView 原生桥接"]
   B --> C{"JPEG 或 RAW"}
@@ -74,7 +76,7 @@ flowchart TD
   F --> G
   G --> H["JPEG / PNG / WebP 编码"]
   H --> I["MediaStore 相册 / SAF 目录 / 系统分享"]
-~~~
+```
 
 ### 1. Android 原生层
 MainActivity 管理 WebView 和原生桥接；GalleryWriter、OutputDirectory、PresetFileWriter、ShareCache、SharedPhotos 各自对应相册写入、目录管理、预设数据、分享缓存与共享照片接收。移动端原生代码与前端协作，不依赖原桌面 Electron 应用。
@@ -129,13 +131,13 @@ ExifReader 和上游共享 EXIF 格式化/默认模板/文字绘制模块负责�
 
 ## 测试
 
-2026-12-22 公开候选版实测：22 项 Node 语法检查通过、离线 npm 恢复 14 个依赖包、Vite 144 模块编译通过、JDK17/SDK35 本机生成未签名 APK 并用 aapt2 核对新包名。见 [TEST_REPORT.md](TEST_REPORT.md)。
+**v1.0.0 历史候选测试（2026-12-22）：**22 项 Node 语法检查通过、离线 npm 恢复 14 个依赖包、Vite 144 模块编译通过、JDK17/SDK35 本机生成未签名 APK 并用 aapt2 核对新包名。见 [TEST_REPORT.md](TEST_REPORT.md)。
 
-**实际真机验证：** Android 15 副机安装、启动、窄屏布局修复、图片定位双指缩放与拖动、JPG/PNG/WebP 导出及输出文件解码通过。上一候选版三种普通照片输出为 1344×896 像素。新版 RAW 真机验证：合成 DNG、Canon R6 CR3、Nikon D70s NEF、Sony A7S ARW 均成功导出 WebP；NEF 和 ARW 批量导出成功，三张实拍样本输出均包含 EXIF。
+**v1.0.0 历史真机验收：** Android 15 副机安装、启动、窄屏布局修复、图片定位双指缩放与拖动、JPG/PNG/WebP 导出及输出文件解码通过。上一候选版三种普通照片输出为 1344×896 像素。该版 RAW 真机验证：合成 DNG、Canon R6 CR3、Nikon D70s NEF、Sony A7S ARW 均成功导出 WebP；NEF 和 ARW 批量导出成功，三张实拍样本输出均包含 EXIF。
 
 **新版解码器对比（云端 Node Worker，非手机性能）：** 7 个样本各全/半分辨率解码成功；合成 DNG、Canon CR2/CR3、Nikon NEF、Sony ARW 全分辨率输出与旧版逐字节一致。同条件各 3 次对照中，4/5 样本中位总耗时下降（ARW 上升约 20%），进程峰值 RSS 均下降约 12–25%。见 [测试记录](TEST_REPORT.md)，不代表所有相机或设备。
 
-**v1.0.0 历史测试与新版验收须分别理解。** v1.0.1 实测：Windows Node 24.21.0 回归 14/14，Vite 146 modules；Android 15 独立测试候选完成普通 JPG 单张与 24 MP JPG 批量、导出第 2/2 张时取消（第 1 张完整保留且与正常输出 SHA-256 相同，第 2 张不在媒体库或测试输出目录）、随后 NEF 单张及 CR3+ARW 批量输出。7 个文件拉回均可 RGB 解码且含 EXIF；未测物理 SAF 选择器/任意 SAF provider 删除、真实参考 NEF、极端内存及完整 EXIF。见 [候选修复报告](FIX_CANDIDATE_REPORT.md)。
+**当前 v1.0.1 验收：**Windows Node 24.21.0 回归 14/14，Vite 146 modules；Android 15 独立测试候选完成普通 JPG 单张与 24 MP JPG 批量、导出第 2/2 张时取消（第 1 张完整保留且与正常输出 SHA-256 相同，第 2 张不在媒体库或测试输出目录）、随后 NEF 单张及 CR3+ARW 批量输出。7 个文件拉回均可 RGB 解码且含 EXIF；未测物理 SAF 选择器/任意 SAF provider 删除、真实参考 NEF、极端内存及完整 EXIF。见 [候选修复报告](FIX_CANDIDATE_REPORT.md)。
 
 **没有将未验证功能写成通过。** 下列项仍待专项测试：
 - 更广泛 Android 机型、屏幕尺寸和视觉回归；

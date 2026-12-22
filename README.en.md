@@ -34,7 +34,7 @@ Skyline PhotoFrame is an independently maintained, unofficial Android port and d
 
 ## Quick start
 
-Source and signed APKs are available for matching versions on GitHub Releases. The current release has migrated to a rebuildable single-threaded WASM implementation based on LibRaw 0.22.1. Corresponding-source rebuild verification compared individual objects and hashes of all three decoder assets; physical RAW acceptance was completed. The historical v1.0.0 production APK uses this project's independent RSA signature; see matching release assets for v1.0.1 signing and verification details. Start with [test evidence](TEST_REPORT.md), [origin and copyright](COPYRIGHT.md) and [third-party notices](THIRD_PARTY_NOTICES.md). With the Android SDK you can build an independent unsigned APK on Windows.
+Source and signed APKs are available for matching versions on GitHub Releases. The current release has migrated to a rebuildable single-threaded WASM implementation based on LibRaw 0.22.1. Corresponding-source rebuild verification compared individual objects and hashes of all three decoder assets; physical RAW acceptance was completed. [v1.0.1 production release](https://github.com/skylinejoin/Skyline-PhotoFrame/releases/tag/v1.0.1) includes the APK signed with the same production certificate as v1.0.0 and its SHA-256 checksum. Both assets were verified; an in-place upgrade has not been tested. Start with [test evidence](TEST_REPORT.md), [origin and copyright](COPYRIGHT.md) and [third-party notices](THIRD_PARTY_NOTICES.md). With the Android SDK you can build an independent unsigned APK on Windows.
 
 ### Installation and build
 
@@ -67,7 +67,7 @@ Output: `android/.build/skyline-photoframe-review-unsigned.apk`. The build scrip
 
 ## How it works
 
-~~~mermaid
+```mermaid
 flowchart TD
   A["System file picker / Android sharing"] --> B["Java WebView native bridge"]
   B --> C{"JPEG or RAW"}
@@ -78,7 +78,7 @@ flowchart TD
   F --> G
   G --> H["JPEG / PNG / WebP encoding"]
   H --> I["MediaStore gallery / SAF directory / system share"]
-~~~
+```
 
 ### 1. Android native layer
 
@@ -136,13 +136,13 @@ This independent project uses only public desktop code and the corresponding And
 
 ## Verification
 
-Public release-candidate tests on December 22, 2026: 22 Node syntax checks passed, 14 npm packages restored offline, 144 Vite modules built, and JDK17/SDK35 generated an unsigned APK locally; the package ID was verified with aapt2. See [TEST_REPORT.md](TEST_REPORT.md).
+**Historical v1.0.0 release-candidate tests (December 22, 2026):** 22 Node syntax checks passed, 14 npm packages restored offline, 144 Vite modules built, and JDK17/SDK35 generated an unsigned APK locally; the package ID was verified with aapt2. See [TEST_REPORT.md](TEST_REPORT.md).
 
-**Actual physical-device verification:** installation and startup on an Android 15 spare device, narrow-screen layout fix, focal pinch zoom and panning, JPG/PNG/WebP output and decoding of exported files. Ordinary-photo tests from the previous candidate produced 1344×896 pixels for each format. New RAW hardware tests exported synthetic DNG, Canon R6 CR3, Nikon D70s NEF and Sony A7S ARW to WebP successfully; NEF and ARW batch export succeeded; all three real-camera outputs included EXIF.
+**Historical v1.0.0 physical-device verification:** installation and startup on an Android 15 spare device, narrow-screen layout fix, focal pinch zoom and panning, JPG/PNG/WebP output and decoding of exported files. Ordinary-photo tests from the previous candidate produced 1344×896 pixels for each format. RAW hardware tests for that release exported synthetic DNG, Canon R6 CR3, Nikon D70s NEF and Sony A7S ARW to WebP successfully; NEF and ARW batch export succeeded; all three real-camera outputs included EXIF.
 
 **New decoder comparison (cloud Node Worker, not phone performance):** seven inputs decoded successfully at both full and half resolution. Full-resolution RGB outputs for synthetic DNG, Canon CR2/CR3, Nikon NEF and Sony ARW were byte-identical to the old decoder. Across three repeats per condition, 4/5 samples had lower median total time (ARW increased approximately 20%); peak process RSS fell approximately 12–25% across all five. See [test evidence](TEST_REPORT.md); this does not generalize to every camera or device.
 
-**The results above are historical v1.0.0 acceptance.** New v1.0.1 evidence: Windows Node 24.21.0 regressions 14/14 and Vite 146 modules; Android 15 isolated test candidate passed single JPEG and 24 MP JPEG batch export, cancellation while writing item 2/2 (first committed file SHA-256 identical to normal output; second absent from test directory and media library), subsequent single Nikon NEF and Canon CR3 + Sony ARW batch export. All seven pulled outputs decoded as RGB and contained EXIF. Physical SAF picker/provider deletion, real reference-NEF precedence, extreme memory pressure and complete EXIF fields were not verified. See [candidate fix report](FIX_CANDIDATE_REPORT.md).
+**Current v1.0.1 acceptance:** Windows Node 24.21.0 regressions 14/14 and Vite 146 modules; Android 15 isolated test candidate passed single JPEG and 24 MP JPEG batch export, cancellation while writing item 2/2 (first committed file SHA-256 identical to normal output; second absent from test directory and media library), subsequent single Nikon NEF and Canon CR3 + Sony ARW batch export. All seven pulled outputs decoded as RGB and contained EXIF. Physical SAF picker/provider deletion, real reference-NEF precedence, extreme memory pressure and complete EXIF fields were not verified. See [candidate fix report](FIX_CANDIDATE_REPORT.md).
 
 **Unverified capabilities are not reported as passed.** Further tests remain:
 
