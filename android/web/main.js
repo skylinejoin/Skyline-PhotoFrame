@@ -4,6 +4,7 @@ import { createRawExportSession, discardPreviewSource, isRaw } from './raw'
 import { applyCaptionPreset, captionConfig, captionEditorState, defaultCaptionPreset, resetCaptionSettings,
   selectCaptionEditorState, setCaptionBusy, snapshotCaptionPreset, startCaptionEditors } from './caption-settings'
 import { createCropEditor } from './crop-editor'
+import { createPreviewZoom } from './preview-zoom'
 import { cameraBrands, cameraLogoFile } from './camera-brands'
 import { filmGroups, filmLabels } from './film-stocks'
 import { createRangeControls } from './range-controls'
@@ -47,6 +48,8 @@ const previewSize = get('preview-size')
 const resizeLandscapePreview = get('resize-landscape-preview')
 const fullscreen = get('fullscreen-dialog')
 const fullscreenCanvas = get('fullscreen-preview')
+const previewZoom = createPreviewZoom(preview, get('reset-preview-zoom'))
+const fullscreenZoom = createPreviewZoom(fullscreenCanvas, get('reset-fullscreen-zoom'))
 const cropDialog = get('crop-dialog')
 const settingsDialog = get('settings-dialog')
 const settingsTitle = get('settings-title')
@@ -485,11 +488,13 @@ function paintFrame(target, source) {
 }
 
 function displayPreview(file, bitmap, settled = true) {
+  if (displayedFile !== file) { previewZoom.reset(); fullscreenZoom.reset() }
   paintFrame(preview, bitmap)
   preview.dataset.frame = String(++paintNumber)
   preview.hidden = false
   empty.hidden = true
-  if (fullscreen.open) paintFrame(fullscreenCanvas, bitmap)
+  if (fullscreen.open) { paintFrame(fullscreenCanvas, bitmap); fullscreenZoom.refresh() }
+  previewZoom.refresh()
   window.SkylinePhotoFrameView?.invalidate()
   displayedFile = file
   if (settled) {
@@ -1216,6 +1221,7 @@ function openFullscreen() {
   if (preview.hidden || fullscreen.open) return
   fullscreen.showModal()
   paintFrame(fullscreenCanvas, preview)
+  fullscreenZoom.reset()
   syncFullscreen()
 }
 function closeHeightEditor() {
@@ -1300,6 +1306,7 @@ preview.addEventListener('keydown', event => {
 get('close-fullscreen').addEventListener('click', () => fullscreen.close())
 fullscreen.addEventListener('close', () => {
   if (fullscreen.open) return
+  fullscreenZoom.reset()
   fullscreenCanvas.width = 1
   syncFullscreen()
 })

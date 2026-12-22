@@ -1,0 +1,4 @@
+# Preserve exact reproducibility/checksum bytes in generated assets and corresponding-source materials.
+android/web/raw-decoder/dist/** -text
+android/third-party/raw-corresponding-source/** -text
+android/third-party/raw-licenses/** -text

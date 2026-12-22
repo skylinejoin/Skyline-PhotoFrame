@@ -20,6 +20,7 @@
       <div id="empty"><span aria-hidden="true"></span><p>选择照片或 RAW，可一次导入多张</p></div>
       <canvas id="preview" aria-label="印框预览，点按全屏" role="button" tabindex="0" hidden></canvas>
       <div id="preview-tools" class="preview-tools" hidden>
+        <button id="reset-preview-zoom" type="button" aria-label="Reset zoom" hidden>1×</button>
         <button id="preview-size" class="portrait-only" type="button" aria-pressed="false">缩小</button>
         <button id="resize-landscape-preview" class="landscape-only" type="button" aria-controls="preview-width-editor" aria-expanded="false">调整宽度</button>
         <button id="open-crop" type="button">裁切</button>
@@ -284,72 +285,24 @@
         <div><dt>致谢原作者</dt><dd>ggchivalrous / yiyin (GPL-3.0 desktop source)</dd></div>
         <div><dt>Android 版作者</dt><dd>skylinejoin (unofficial independent Android port)</dd></div>
         <div><dt>开源许可</dt><dd>GNU GPL v3</dd></div>
+        <div><dt>RAW 解码</dt><dd>LibRaw 0.22.1 / Independent JPEG Group / zlib / Emscripten</dd></div>
+        <div><dt>源码与署名</dt><dd>github.com/skylinejoin/Skyline-PhotoFrame · APK 内 assets/licenses/</dd></div>
         <div><dt>字体致谢</dt><dd>System fonts / user-imported fonts</dd></div>
       </dl>
       <section class="version-history" aria-labelledby="changelog-title">
         <h3 id="changelog-title">开发日志</h3>
-        <details><summary>1.0.1</summary>
-          <p>导入和导出使用更清楚的进度条，处理结束后停留在 100% 再收起。重新打开设置会收起上次展开的项目。</p>
+        <details open><summary>1.0.0 · Skyline PhotoFrame 独立首版</summary>
+          <p>独立名称、图标、包名和版本线；继承 RAW、EXIF、水印与批处理。修复窄屏裁切，新增图片预览定位双指缩放、拖动和复位。</p>
         </details>
-        <details><summary>1.0.0 · Android 首个正式版</summary>
-          <p>逐张编辑和批量导出正式发布。合并重复刷新，批量 RAW 复用解码器，相同成图重复保存时复用已编码文件。补全历史版本和字体致谢。</p>
+        <details><summary>历史里程碑 C · 批量处理与稳定性</summary>
+          <p>原移植 1.0.0–1.0.1：逐张编辑与批量导出，复用 RAW 解码器及已编码文件，合并重复刷新，完善进度反馈与设置交互。</p>
         </details>
-        <details><summary>1.6.0-android.19 · 发布前测试</summary>
-          <p>逐张记住印框和文字样式，增加统一印框、分享尺寸、日期和签名样式及三个内置风格。大 JPG 可直接生成预览尺寸的位图。</p>
+        <details><summary>历史里程碑 B · 专业水印与移动端体验</summary>
+          <p>原移植 1.6.0-android.8–.19：印框预设、PNG/WebP、相机与拍摄信息水印、主题和横屏；照片独立样式、批量勾选、进度显示及分享导入修复。</p>
         </details>
-        <details><summary>1.6.0-android.18</summary>
-          <p>横屏增加分类和预览宽度调整。加入关于页面、版本记录、导入与导出进度，以及勾选多张照片一起导出。</p>
-        </details>
-        <details><summary>1.6.0-android.17</summary>
-          <p>高度和姿态支持自动识别和逐张手填。加入内置默认印框。</p>
-        </details>
-        <details><summary>1.6.0-android.16</summary>
-          <p>重新归类设置、水印和签名，新增拍摄日期和时间水印。</p>
-        </details>
-        <details><summary>1.6.0-android.15</summary>
-          <p>分享导入支持部分成功反馈和重新选照片。</p>
-        </details>
-        <details><summary>1.6.0-android.14</summary>
-          <p>修复设置内下拉选项打开后不显示的问题，加入选项搜索。</p>
-        </details>
-        <details><summary>1.6.0-android.13</summary>
-          <p>继续调整下拉面板的深浅主题、分组显示和短选项的点选方式。</p>
-        </details>
-        <details><summary>1.6.0-android.12</summary>
-          <p>改进设置里的下拉选项，并将外观、主题和屏幕方向改为直接点选。</p>
-        </details>
-        <details><summary>1.6.0-android.11</summary>
-          <p>修复部分相册和 Lightroom 分享文件无法读取的问题，调整临时缓存。</p>
-        </details>
-        <details><summary>1.6.0-android.10</summary>
-          <p>新增高度、姿态和地平线水印，多品牌 Log 读取，深色模式、四种主题及横屏编辑。</p>
-        </details>
-        <details><summary>1.6.0-android.9</summary>
-          <p>加入相机铭牌、品牌和胶卷水印、EXIF 开关、PNG 与 WebP 导出，并改进预览高度调整。</p>
-        </details>
-        <details><summary>1.6.0-android.8</summary>
-          <p>加入保存、套用、导入和导出预设，改进滑杆手势、小数输入、阴影和竖版裁切。</p>
-        </details>
-        <details><summary>1.6.0-android.7</summary>
-          <p>改进 Nikon NEF 的扩展 ISO 识别和保存。</p>
-        </details>
-        <details><summary>1.6.0-android.6</summary>
-          <p>加入 Lightroom 分享导入、全屏预览、照片裁切和更多内置字体。</p>
-        </details>
-        <details><summary>1.6.0-android.5</summary>
-          <p>加快 NEF 预览和照片切换，固定预览区，调参数时持续更新。</p>
-        </details>
-        <details><summary>1.6.0-android.4</summary>
-          <p>支持直接导入 Nikon NEF，加入模板、参数、字体编辑和自定义输出目录。</p>
-        </details>
-        <details><summary>1.6.0-android.3</summary>
-          <p>导出保留可读取的 EXIF，并可为后期 JPG 配对 NEF 补回相机信息。</p>
-        </details>
-        <details><summary>1.6.0-android.2</summary>
-          <p>修复澎湃 OS 上的系统栏启动兼容问题。</p>
-        </details>
-        <details><summary>1.6.0-android.1</summary>
-          <p>首个 Android 测试包，支持选图、印框预览和保存到相册。</p>
+        <details><summary>历史里程碑 A · Android 与 RAW 基础</summary>
+          <p>原移植 1.6.0-android.1–.7：Android 选图、预览、保存，修复系统栏；Nikon NEF 直接解码、EXIF 配对与 ISO，导入分享、裁切、全屏预览及自定义输出。</p>
+          <p class="hint">完整原始逐版本记录保存在仓库 android/CHANGELOG.md。历史编号不是 Skyline PhotoFrame 的发行号。</p>
         </details>
       </section>
     </section>
@@ -383,6 +336,7 @@
     <div class="dialog-header"><h2>印框预览</h2><button id="close-fullscreen" class="plain-button" type="button">返回</button></div>
     <div class="photo-stage"><canvas id="fullscreen-preview" aria-label="全屏印框预览"></canvas></div>
     <div class="dialog-actions">
+      <button id="reset-fullscreen-zoom" class="plain-button" type="button" aria-label="Reset zoom" hidden>1×</button>
       <button id="fullscreen-crop" class="plain-button" type="button">裁切原图</button>
     </div>
   </dialog>

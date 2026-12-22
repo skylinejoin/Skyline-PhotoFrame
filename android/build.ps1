@@ -67,6 +67,17 @@ try {
         $level = if ($file.Extension -eq '.woff2') { [IO.Compression.CompressionLevel]::NoCompression } else { $compress }
         [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $file.FullName, "assets/www/$relative", $level) | Out-Null
     }
+    $root = Split-Path -Parent $PSScriptRoot
+    $licenseFiles = @(
+      (Join-Path $root 'LICENSE'),
+      (Join-Path $root 'COPYRIGHT.md'),
+      (Join-Path $root 'THIRD_PARTY_NOTICES.md'),
+      (Join-Path $PSScriptRoot 'EXIFREADER-LICENSE.txt'),
+      (Join-Path $PSScriptRoot 'third-party/NOTICES.md')
+    ) + (Get-ChildItem (Join-Path $PSScriptRoot 'third-party/raw-licenses') -File | Select-Object -ExpandProperty FullName)
+    foreach ($license in $licenseFiles) {
+        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $license, "assets/licenses/$(Split-Path -Leaf $license)", $compress) | Out-Null
+    }
 } finally { $archive.Dispose() }
 
 Invoke-BuildCommand (Join-Path $tools 'zipalign.exe') @('-f', '4', $unsigned, $aligned)

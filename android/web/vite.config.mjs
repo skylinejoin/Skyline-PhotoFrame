@@ -15,5 +15,5 @@ export default defineConfig({
     '@web': fileURLToPath(new URL('../../web/', import.meta.url)),
     '@': fileURLToPath(new URL('../../', import.meta.url)),
   } },
-  build: { target: 'chrome90' },
+  build: { target: 'chrome90', assetsInlineLimit: (file) => /raw-decoder/.test(file) ? false : undefined },
 })

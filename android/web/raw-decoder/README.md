@@ -1,0 +1,2 @@
+# Independent RAW Worker
+The three generated files in dist/ are built from the complete matching corresponding source in [../../third-party/raw-corresponding-source/](../../third-party/raw-corresponding-source/CORRESPONDING-SOURCE.md). They are included for reproducible app construction; do not replace with the obsolete rawconvert-wasm npm package. The decoder's worker stays a separate URL (not a data URI). SHA256 and rebuild validation are in the corresponding-source directory.

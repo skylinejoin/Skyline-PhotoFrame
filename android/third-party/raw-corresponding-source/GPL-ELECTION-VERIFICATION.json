@@ -1,0 +1,740 @@
+{
+  "added": {
+    "LICENSE.GPL": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "PHOTOFRAME-GPL-ELECTION.md": "f140043140e08ecaef89a807a60f886c26ba0494d340cfd2c81c004d32cb281c"
+  },
+  "archive_sha256": "a789dc4e2409e2901d93793a4e0b80c7b49d0d97cf6ad71c850eb7616acfd786",
+  "changed": [
+    {
+      "kind": "current_license_notice_only",
+      "new_sha256": "1ac87488551261e1c3f9e665aca6d2f66e9e541c9d5f537d51506e3753246b2e",
+      "old_sha256": "574c88f5dd59414cfc896293a63defbc2d525a418ed413d7ab7dcc43cf79c509",
+      "path": "COPYRIGHT"
+    },
+    {
+      "kind": "current_license_notice_only",
+      "new_sha256": "53bcfcc5f8ceb79d96a3efc6734c714d488b0a54713b2bc60ef2d01733b82464",
+      "old_sha256": "47d6d721c3d3cda045a2780f807a6f3400bc29911df070daa38da4f4d5448fa5",
+      "path": "README.md"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "9b7a06e8c994ff12e0dbe9f60fcae325eea2409c2da8ab695d9a3fb0067fad38",
+      "old_sha256": "111a87c4dc3c9b8681481aec580d122423547f097ebb949b44f286a7747832f7",
+      "path": "internal/dcraw_defs.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "6e7b58096d1da1fd68b55a4704874e58c0e1b4dc8910ebc763cefd8f95edcb1b",
+      "old_sha256": "bdf7f4436979f84f11fabc048c9e037adc31ba4eb5e43b0854cae42566e6cd46",
+      "path": "internal/dcraw_fileio_defs.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "365651fa2e6ed0cec80489a4f76a1c2d3b8005fb30ca5aa6f674955b2dd28eb0",
+      "old_sha256": "252b22f03da4c086580153b4b9a76e3fdc31d61ee9059a2348c281022611f413",
+      "path": "internal/defines.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "f09198a7e16d18e5e31a8eb2cd0240bb390997668acb79d71a7202c48b03f095",
+      "old_sha256": "73d9af47a7e5a7ec1cef6789d3924076abc4f12e88f1d4325e0c829a55479071",
+      "path": "internal/dmp_include.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "32a4bf37bb43b2cf4b8a4ecbb4c5fd4c9236078740a3b7cb5ab267bf6a07cd91",
+      "old_sha256": "69b7a108d7abe11b52b07543452631fd5496e4e00db596c82e99f8990f93dd58",
+      "path": "internal/libraw_cameraids.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "1781c11644760eea2d0ba9f0fa390cf7c32fd47878c6d5945669d9d9ba6ccc90",
+      "old_sha256": "a44523ea082a535c73a84b6f6f4c3cd47fd69018a04863d89c47c6a9f1b20dcb",
+      "path": "internal/libraw_cxx_defs.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "4697dbe7f0230c7e82691bca91c9f8fb1a7e9fccb78ddd4c932de4f376873b30",
+      "old_sha256": "00dc9059fc06918ebd080265fc8be57dbfe4cf9f2c00be63352dce17fcd68dd0",
+      "path": "internal/libraw_internal_funcs.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "04f833280593d8a0685b2cdf40014cd914805c58e44f0846070ea8a558091add",
+      "old_sha256": "25a671e76581f8c977689c95a88d9147a9197ad8ee210c1b02c9412ac751427f",
+      "path": "internal/losslessjpeg.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "50d3b586f6e389ea897dd24193323d21f230f33650cc4a5630b9b0936243d7a7",
+      "old_sha256": "7f36890d30d2ba1caccf00f3eb5984303a101539b901ca603c8f3b11a82e5319",
+      "path": "internal/var_defines.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "fd292969552d9c6680d8268cf2e19608d1839deab83da53e9809e4cd97cbb84d",
+      "old_sha256": "dd78c16dd739b1d2fd01650153811d4d503b9d3e0ae3d5e4ba527298e6fb192d",
+      "path": "internal/x3f_tools.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "141064cca588d685aa57612bb295d05d4a8af5ee00f149342fcb4baf036f41c8",
+      "old_sha256": "48b3048304f42266ddb5bb5068f69427c249d574f80d8423387906d44bcae27d",
+      "path": "libraw/libraw.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "0e215ee13ed9fac5f07f315ca3b0e3eb293f902d8efd98ce5b05498c7dbd5cd0",
+      "old_sha256": "63194e1e960239db00ae7674f24530961d5e74bb7883b5e30f52fb2263137325",
+      "path": "libraw/libraw_alloc.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "95fa7ceab1d84f504bb1352bab1b2491725080423a99e69f717c94dbc787aba9",
+      "old_sha256": "77f83993ba6fe3ec67baba0f8c9d10d333aa0c1e3463cd1e861c4477aeded8a2",
+      "path": "libraw/libraw_const.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "c010cdf39f4ccd2364e5eb904c1392c22d5db23037bd8210717e34aafccda63a",
+      "old_sha256": "382a77b9d9f3c595ee4248bbe81f44a0a548c22bf9f2bccfdbc64ce95a3d2dfd",
+      "path": "libraw/libraw_datastream.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "2b005b171fd070884e2a6f50d32873eb7a85532553acecb311342b744eb79e37",
+      "old_sha256": "50a814b8f5d8308d57d31aa616f239215042f3d4befea50c9a8af983f4bf9c27",
+      "path": "libraw/libraw_internal.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "826b27fa9f659506f3f54d36ffd7373ad1b3e40933730883515bc4cb324a01c3",
+      "old_sha256": "294f6d0c904d017d4b047fd30890e16dbd4a6b7665911b5aa1b99df7bde0aa20",
+      "path": "libraw/libraw_types.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "a18f454167d2adb3fc05adb939606dceb24700aaf6c4f811c1e82f23cc2451b0",
+      "old_sha256": "2dab90cece6f7c98781cc0e06da417c365fd6c78abbc735a66fba659210503d0",
+      "path": "libraw/libraw_version.h"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "ab9ce6308cc7d8945ef96be6c39fbf594c2a88a281088ccc5eb816a745f0f3ea",
+      "old_sha256": "7e8d07898ad72c98590c930dd4abce79654a21956b46f7508dd3418aca6e7df2",
+      "path": "samples/4channels.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "d94bb51be7ca5d26046b6254b8547b94b624be36330643d75946d0c768788df1",
+      "old_sha256": "16c923c033f1aa70c52e46a6cd7e520263ad1eb7a8896c8081276b58680756fc",
+      "path": "samples/dcraw_emu.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "ee7e3de6b6552fd3b01ab1465e6b1b69ec43b37a7284815234cb5bce5ac993df",
+      "old_sha256": "03847c09ef6d47fa41063b0026e60873e32eba88e2e2b7b07656efa7e1749957",
+      "path": "samples/dcraw_half.c"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "bb5e23155ddcc7d42b156d6de488bb7efb36dbf19de99246fc4f3776015d888a",
+      "old_sha256": "248d3fbe68712be9e60e717d89c4f8a6c54ffc3206d2cac3faaddce0c6a1fec6",
+      "path": "samples/half_mt.c"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "b87fb9704e3f4e81f7c1343b46f5c655db1c4495abc52a5b147629dc69b7b09f",
+      "old_sha256": "3454f016255d1575fe7a13514cd49390d3360ad8f8ca0f795bcea3ae9bbcb666",
+      "path": "samples/half_mt_win32.c"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "19b1eca8d109142f1020a3790c5db51b257d02b3a648267009c90bb4a01b3e14",
+      "old_sha256": "5518fc73752f68c6818979eb8705f5c6e453149b37eee2ec98195d4ade5e08d2",
+      "path": "samples/mem_image_sample.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "30d7ed6a422fcc385a87bda321935fdfc1e38eb88f42f3002f2932108ca5ec2d",
+      "old_sha256": "4fec81ba9eb5d6ab7e8283a05c4d20a49b216477b56579ca0b6b6a94025d9b3d",
+      "path": "samples/multirender_test.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "4278dab38e9b71a4c009ef538c4ec159fd33c7bbb34aa0e3189bfd04afeafa6d",
+      "old_sha256": "a744a6c3772ca9a9f8880fa7257853cdb7f1b26ea4aa0522c495cdbc5382bdf9",
+      "path": "samples/openbayer_sample.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "303c5945c3ca6d33a02d5524a528d97c5793c92aa0730023d1899ef5edf5e61e",
+      "old_sha256": "ba4d127d141a6c55a36ffb96d4b597602783fb4c2aaeabf7fa7316ad51c01d1c",
+      "path": "samples/postprocessing_benchmark.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "697ab1f0822607270ec372f4cbb5a46973f06cf9cd1c6a738d96782ff9f11d55",
+      "old_sha256": "a1fdf30c0dfe7c1313a3570a5afcecfd8c6e99722de92a66eb72b4fa02a7aee1",
+      "path": "samples/raw-identify.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "70038160978aafe294fe5d376a1bc82e04da67768ce7130703115d9522964ff5",
+      "old_sha256": "80601345d7b1a018d3068beaad0b81d46b4cd65fe961729e70db05ae3713d7d9",
+      "path": "samples/rawtextdump.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "47c0bec7ba46391ddf431995f76a2f6a54de4ab4a6eef15df3d6b17833d9b37e",
+      "old_sha256": "c0353f4ac673a5ed06675c28008c96c4d1cc1950cea7fb3bba2d694244eaccd4",
+      "path": "samples/simple_dcraw.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "9233ff7e0dc27e66b4e99a3cdca017629be9d7d785a86a65847eaa2a636cd512",
+      "old_sha256": "f13eb14e9470b3970fa4dbb1d8643910879b0861c981c523f32fe53bc5a37c83",
+      "path": "samples/unprocessed_raw.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "fd3b2788ffec4b8b117ec44c3707a8942b8b525cb49c31cf80f71658dba3ff54",
+      "old_sha256": "ebaac5d26a497092a24c0479b615250a4a74097807bcfd27b2591df147fa172f",
+      "path": "src/decoders/canon_600.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "d674e7e615afd232ae50bfdf84943367278c9481a55ec8567d7b6c72570660fb",
+      "old_sha256": "ba5d1dbfb86b3e1fcfb198a1e048c0828ec4167aa7655fd29ed126c5448b1681",
+      "path": "src/decoders/crx.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "37ea6facd711bc83e7b25ed266941e9f14b63970bd006dd4f0b677cf88f59e10",
+      "old_sha256": "e17e3faac2e9d5de0d1c3155b5fe37165010a09eab9a80f63523a391237d1658",
+      "path": "src/decoders/decoders_dcraw.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "8eb41b1d25532649dea08ca73f113adb7203b43879d19dd21505cfb70482b287",
+      "old_sha256": "807fa664772445dd4ddf560ce2be57745c737a3df8b075793e7c1d1c76a179ca",
+      "path": "src/decoders/decoders_libraw.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "c1c70a3dfd746028e841819fcc08896b920135696852b6f78c600afb81176dde",
+      "old_sha256": "f30f04a4ea9fb26d582826df3be7b40ad8ee4dc2b88949244fba5865f562d309",
+      "path": "src/decoders/decoders_libraw_dcrdefs.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "d19f12a3bb6c269cb29b3943921a6a50a1140cf3da71da41ace1815f1ce02c7f",
+      "old_sha256": "697a40f0fe11a9a1f3557dbef10bc42c57c8b02accefa6b487e62d17ea87af7c",
+      "path": "src/decoders/dng.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "1f891287c1fa4d6435ed20223ca2704f391dad0418708d7e3ed08a2d8654764e",
+      "old_sha256": "aca2b5c06b048d9aa4ba3eae942c5d62e3edcaf2d7bafdd27ee653f8219fd0d1",
+      "path": "src/decoders/fp_dng.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "2302a945fd4abbe759d2f904ce675d1c58ae2e6e6ae9ec3c6a3a8cfaeb99445b",
+      "old_sha256": "70155663033a535573403d2202d712fcddb7407af31300c956b95d4e2a0886ad",
+      "path": "src/decoders/fuji_compressed.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "bf58eaf2a94ca1731e26ef360028869f233e0446578531898dba8f01d9e3df94",
+      "old_sha256": "54d6528a5c6cf938862fabb506dacf5785a2e6b86404c7908573cb07c15de79e",
+      "path": "src/decoders/generic.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "fb32d90ed5749b0e038c68f1e90a85f9e826f71ee3567a9d7b1a769f3d41c048",
+      "old_sha256": "f819457938a761344d07bf6520248f382013f490aa466fca03474de6d8e4fa3c",
+      "path": "src/decoders/kodak_decoders.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "12b4a9ebbfdcda5c8dd51f2b31d867961753afda86e1da24f1ce37947b8926f3",
+      "old_sha256": "a1068e6e49817959e5dfb161952f95a387aa382e12cced6f7e9bb48b2b8ba948",
+      "path": "src/decoders/load_mfbacks.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "b1b9be113c8c69b44430d339ffcef95bae6d5fe1b6c7d2b52727c28b33a99505",
+      "old_sha256": "1f1f28cd21fc12cfbe8ca3a298e9f86906782f112901e75042c7af11919c224a",
+      "path": "src/decoders/olympus14.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "3f360f73e7663e92de91b44a9b0ac17360a142794e7b1946509bf45cdabdf7db",
+      "old_sha256": "013e939b35c7d945a77241bb6df1bfeb6fbd47e0767a6a9c591edbd58c8dfe8c",
+      "path": "src/decoders/pana8.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "7ff0e29b004c46546fb2089f5bba82d9c0c05ba38f05e2603fecd843b2ee2c36",
+      "old_sha256": "da85bad70142dc1f5bb7803f65f7d1c7388037d3cac417980ae4efe4954d523e",
+      "path": "src/decoders/smal.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "3c1287a90aa414731e76bdc8f40aa12f75bbc88b436c7319b5f614985410d21f",
+      "old_sha256": "35e5077e11699ac26266258e5fc13ad9c09f416db66e8fad53f43d8103f310c3",
+      "path": "src/decoders/sonycc.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "f4e60ab672ab5205ecb275ca7e42e40e189c9cdb31d845562b2dea0756a6f524",
+      "old_sha256": "6a462fdec8c2961790f2077af3016c314ac00ce3cabe33f1ea33a051c8d9f97c",
+      "path": "src/decoders/unpack.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "a6f685765df88924c0e920e959b2ef050edc56974070fd6c628f21ba3ab2b24e",
+      "old_sha256": "c55091cfccf7b61c0a6659367622460859870e058d9eb06bbc094a0bb6b4739a",
+      "path": "src/decoders/unpack_thumb.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "f67c73a10d8dc565e46ddab8af0bdd1a5b1e9fcec09eb2913909dff4cd6fb141",
+      "old_sha256": "9b33eafce1b6e84c83bb191f80ee35bf7c80258fe5c6700c3f2e37c3b14853ac",
+      "path": "src/decompressors/losslessjpeg.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "c02151483e493c2f1faab0791b87f5345a43634ad39c6b995122d01a4702d4fa",
+      "old_sha256": "234ec195d9aea3353792397a9d4563997b552926100069021260bfa473f10f05",
+      "path": "src/demosaic/aahd_demosaic.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "fd59caa4d9efb264a0c60d26abc7296b301944fc388a206ebb75ea8c99cac808",
+      "old_sha256": "5445b43a06543f2117cc3a0123e14c7b136cdc7fd92dc64d9af63671a66a6688",
+      "path": "src/demosaic/ahd_demosaic.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "43709105d20a37047a460d0e223741b9c1b5d291466bb9ee3452693ce5f4230c",
+      "old_sha256": "6203338d108919868ee8ad4d514712dbc3e438d150b608a7d6859a32a2a7f45c",
+      "path": "src/demosaic/dht_demosaic.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "49edad3caf1c498ec13be4edc0864239b6fa3db099cbee696d25a99c8bd53c90",
+      "old_sha256": "206abd4c3a327cab1f00ee0ec490fbca7df223beea974f02c9acb33e09d93e37",
+      "path": "src/demosaic/misc_demosaic.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "205f89aea4866807ed4f987aa656124bf28e18fc1b124d228d97c718c8f606e5",
+      "old_sha256": "5e9be038347f61f4d29c81ab2e2c76854797a51e3ef9d856b0fa2ba441edbea7",
+      "path": "src/demosaic/xtrans_demosaic.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "a30d1f03a628ad5b3cd13a406e1f0f7b6c44f1a71e835117ffe084c1d93426af",
+      "old_sha256": "a4db43f99c469c2ca72762f0d4803d43b7c9a354fbb682c2b35e00aaa1c7bc86",
+      "path": "src/integration/dngsdk_glue.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "65a86e445a378b81ed0c15b5c01ef91f9bbab292d111569fb1640e4003b7fff7",
+      "old_sha256": "505264b9905f0f4d9918fe4cf68bb430efb06e8bb154d2d7b6869d82298fcf80",
+      "path": "src/integration/rawspeed_glue.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "edb8873d7299049436d5ad11dc43ec1e852205120ca3c48c3bda84265eb34028",
+      "old_sha256": "2dbd9a0cb955988c136671933d22c7a62b19a7e61c776a51858009ca8002b89f",
+      "path": "src/libraw_c_api.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "14bc1dba703ab3b17ac04ba0630a00c6d6b9b5fa7ce8608f9050094b0390aea6",
+      "old_sha256": "efcfae34acc379f243813e768036a4c65c60d96495d1c824da81fec7b288869a",
+      "path": "src/libraw_datastream.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "4bc63384eebc8a6ee91b4cf2ac5880430bdbe35b04eed6421aa91d06134142d4",
+      "old_sha256": "24963d7f98c7fc5fd9dd67e50be651a95e5779a6e92e53ead766bcd1af78b6f0",
+      "path": "src/metadata/adobepano.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "79ac3a458d4c2e7a4241f5b1528f31bb001eeef7d65b57b5d18ee6f9cdffbd11",
+      "old_sha256": "c4fb78c71326f190c986f85ceea5c4599db42e0a7d7a7d722b7c9ca393e18713",
+      "path": "src/metadata/canon.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "5550232a649b84f2004a0849dc41b4970612d030e7943d48dfee69c1671238b3",
+      "old_sha256": "837aa51751e86eac2d9084f6f889eaf38393bd668abced8fc3c0fa9e6beb8faa",
+      "path": "src/metadata/ciff.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "fb25f9dd02e5b386f72c6806b0b883dd195cd01b2e66b0f250913ad465e7109c",
+      "old_sha256": "9b2bb934bb73ad734bc2a80925c6ea187c667be070896aca569c3d4803c88929",
+      "path": "src/metadata/cr3_parser.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "fecd4ec73a1032893b336d0cb725619e28ebfaea3fa1cf0720b15fbd6d44b835",
+      "old_sha256": "700ef8fbcbee6c2be439a371dd7aac83ffc50ecacbfada4066c5073335899712",
+      "path": "src/metadata/epson.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "fe4a429d08b77c2c591c574d04379ecd9769a57b59951593a937152447100832",
+      "old_sha256": "d0f95d81785262d18012048ecfc04cda9c2b0767bc508af07e124c76a628871c",
+      "path": "src/metadata/exif_gps.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "9763ecac79058691c53725b907e959f9fa4b45c12ad48d71f39039d1f6a5a746",
+      "old_sha256": "6dee97ed726ac2ef5baaaf44bbabaaa2a64b17b82a13fbf117f192569a75eaec",
+      "path": "src/metadata/fuji.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "6877ac934b9948d29c2449bb468a263bf6e7de774f59e879145f8ef7afde833e",
+      "old_sha256": "02b7606d7827b733a63ea550c3bc70ac9719b811cbd8ab442f4c7f5dadbd651f",
+      "path": "src/metadata/hasselblad_model.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "7a4a2650a6016cace9096327ed3f8723e4bfdb68424a191a85383b998178a167",
+      "old_sha256": "8830891182613d3c7cb9e0b4238113b9d1ef1e962e965248d6aca171672be005",
+      "path": "src/metadata/identify.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "49a2b5132980627d3cf02ee6907a6ba5c25a105f19f07436abf69378cf68c4a2",
+      "old_sha256": "9620cb6d3a26d756bef1e790d1af0e5b28e8976b0fecb635dd4e15ac7e54f5cc",
+      "path": "src/metadata/identify_tools.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "bd0ce8a83f3862323104b39821f94883a3f82c9716727d13b6f1b0f23c73f044",
+      "old_sha256": "a5167f19bee9be44c6a68bc3b605a0d372835e2e8415128c3fc210763b4bfd8b",
+      "path": "src/metadata/kodak.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "14fa0f94b0b94002d55afe025f83198ce09f25f3b160d73ef1184e933b3eb055",
+      "old_sha256": "ea325ec9edc0cc0f825299acb41a6f3bbec7e98343bfd18dd30bebfd4d4d9260",
+      "path": "src/metadata/leica.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "032ab1dd03ec0e2dd24349ae3bdc252ad6cd99568cbc504b1ac458511bab34a8",
+      "old_sha256": "a8815454596d5b5404e5924b95a91bfb6ad3463492da9fabb43e97d00138e6e0",
+      "path": "src/metadata/makernotes.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "1bff081e281bfe09fe08f51a50199b92cbc36d3beb58079942c581722e31b18a",
+      "old_sha256": "8fb9dcc6f1b7e35a63630d45f500e9a46c444e69b20be4cf06bdcf9eee9f73ca",
+      "path": "src/metadata/mediumformat.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "e25b69242861f3e10ff3f7ee7f5d673c0a462ca09919f03229db668a25916c1c",
+      "old_sha256": "b0e2da67138e7ac841e143f154e090dc47ce539be1f178b116096594508facd8",
+      "path": "src/metadata/minolta.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "39d570757af0c48c7ba461ee13fa8a24c3f458261fbdd757a61f8d70c059a36a",
+      "old_sha256": "9d03066f741502ee6d6771fa1f0fb2a62d656b45424066644dbd06bc178d2ade",
+      "path": "src/metadata/misc_parsers.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "936246a92fab6cc451678938ea37e14e18622bc0f031d141a3e1e92353cd6fc5",
+      "old_sha256": "7f5b4c7ee5952ad0072aa3123d389ce0dc30ea3a074f8bc0cef0592bfe4d99e2",
+      "path": "src/metadata/nikon.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "22fac87d1527126e8e2799d2df85a92fbd6c17ef9660395f3dbe6688b041cca3",
+      "old_sha256": "1e12886c679c8941eb4f84e447ba89c7c88c31f3b2a05508fd1510939eb3fdfa",
+      "path": "src/metadata/normalize_model.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "1fc0570804778f94d4eaf3452d26c524bf0b423fd4482334a663b148b64e0e81",
+      "old_sha256": "03ac07abaddfedcefd85854835f83dc0eab8ee0484a2ad32395304dd3d029b4b",
+      "path": "src/metadata/olympus.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "208f4d18c3d6a498ac7bf4f2210eed802a7dadf3a616d43b514b2690cb8a56e2",
+      "old_sha256": "1b7d58e696ab416ab669e5a7a32ecdf5096774c3c1d5b583d5edf5b71b659ea8",
+      "path": "src/metadata/p1.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "44c8ad398b4e5288d3a62f54601970f5aba4ca8ade0231fd36365de0d3715b10",
+      "old_sha256": "70f3d2f3a9b918eb912bcf2e4c00c14350885c3d54d9a300524b879cc4c62af2",
+      "path": "src/metadata/pentax.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "9a5c74dc64230869563899fe19bb897372557c5d6cc642271a7f489d9823e841",
+      "old_sha256": "0d858a3d60347d1b4bf394af9c714d4dbc2fb5c0a57b5b64de374f4d8efea002",
+      "path": "src/metadata/samsung.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "1cc8d95d6a7a0cdb16a35aaaf690493c3b9ece5f469483400e8d628a4846f181",
+      "old_sha256": "a5340838ef11b4c0bb5da4eedb031fdcc7782e88df478fba5cfb9c0bc69afdc0",
+      "path": "src/metadata/sony.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "b1c2bd9be2d633a27331ece4bc1707c26abd1e911bf365d19b284f049eec6e23",
+      "old_sha256": "d3bf7e2fb0fd22a373ec8e2f8772e3ee03c18cf79b40f3921f1661f7b29145ce",
+      "path": "src/metadata/tiff.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "7418364a23307098860986858cef47636f8895802c7e4dde4250286f0eaa9e73",
+      "old_sha256": "5a6e0e52ecb187d56e6e83ac62bd08112e3b6da24d023c1e1ce293519cd7b49d",
+      "path": "src/postprocessing/aspect_ratio.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "2cf08558ba59654bcd013e6779a46161dfeab3fa67b884c01e7f4d0b1cf83432",
+      "old_sha256": "6b50457c0267d3beda5155f661f05f6ad72e6e1f1d2c9013651aa068ce6db365",
+      "path": "src/postprocessing/dcraw_process.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "2f9fbe14f14b272b2c37248cd6ead0085577e55b5151dee3c62e440564b55056",
+      "old_sha256": "0bbf23cda1101c11a4cc9cc5da31230fa7d0f8c6f00ac196489386fd66c0b54c",
+      "path": "src/postprocessing/mem_image.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "9b983100229de5715591907ddaf1973bb2acda133585668911d039fca6a6d467",
+      "old_sha256": "d614292a81c62d837303003397bbe5e07a21179eba93b7141f459e11a69c8c0c",
+      "path": "src/postprocessing/postprocessing_aux.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "01678a0f19120c14628307ccf69b7f7330cd0a9dc7c7856959fe2ec41a0ceba2",
+      "old_sha256": "bf52e61efd827fa243b36f9ec39787c07882ee6afe677ab3b0f3476a6cb36219",
+      "path": "src/postprocessing/postprocessing_ph.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "29273c9a1211762ed0c3e0a96e504e53cdf042db16822a690c7222da41f78899",
+      "old_sha256": "e8f9e4eba7c473eb19ab271bd149e6110fef0eb55a601e9a2db6466a20675ebf",
+      "path": "src/postprocessing/postprocessing_utils.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "ca0530c7453ba19a214277ae2aed035acedb2b9eb0b5598e1d88a5f4626e3e08",
+      "old_sha256": "335761c5d3ce3c6150e09e7114dd9669323112c792651a7d70b34586bf4876ea",
+      "path": "src/postprocessing/postprocessing_utils_dcrdefs.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "d1180029595dd2a7a1e7c80e892fa17dd29b37708e8eb789c2c1da704a9fdeb7",
+      "old_sha256": "f7e96dfe6d04ebb52bfde566cc5e313c3c20b2b868011b641474698ac7e757dc",
+      "path": "src/preprocessing/ext_preprocess.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "f42bec17cf3517d2f851e62ea1f89ffe9436a5b4af9b1707c6cec6ede4c54870",
+      "old_sha256": "fd5935603f3cc68bb7ca72162f95dac3c899f9be6bc95eddc766816903199d24",
+      "path": "src/preprocessing/preprocessing_ph.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "df5bf0a600d6b0a668c1082bf05dd5c5f2e93eb8a8c527b5039ee935ae289eed",
+      "old_sha256": "ba97f847f79db2614c79c21af1fd0b9d078c3d5b6c96ce18e6e98cfa8d595b6a",
+      "path": "src/preprocessing/raw2image.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "3b535ea09be25e00d98a64b6ab49f45e8cfd3876ffb093701355e45a9a70f135",
+      "old_sha256": "dfb40396a6654fd45adee4410ae4b75def7278b5b3187413bb8c6f7079a82239",
+      "path": "src/preprocessing/subtract_black.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "73b1ac6e0cbb22085b034e52976addd1ac20c64cc9735164d55619fe9313dfc8",
+      "old_sha256": "7db5ef12c6ef5b81a81f344b798701f04beee27b340675911f848b22ec611bd7",
+      "path": "src/tables/cameralist.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "f7f329a2c2ad20b506de2cfcd808ee209aa930bd8221138fbc66b2a7f10de749",
+      "old_sha256": "cad6b9a6661400e70de73fe0c0f9eae501ed58d98c8ecad7afae54275798609b",
+      "path": "src/tables/colorconst.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "5ea9d26d61b9037de7cf05ff36976bd9044b06d607844dbcf609e55890de7101",
+      "old_sha256": "621d6a7e1a1904095d27087cf10ac7e935c6a984ec336816b79c273a8eaca768",
+      "path": "src/tables/colordata.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "7e21e1523f22ffa4ff24824ab66a61fce4973d7a82d6ef76c46f507b7a3d08ba",
+      "old_sha256": "172d53844b49df0875f84c1283a285c05414341a8528e8d49966a0c81addc0f6",
+      "path": "src/tables/wblists.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "0a07ea7d12a256c3786d25fee376990d4f5a354d4b19ca5e5fc0c1548dab5f17",
+      "old_sha256": "298a82b1d71c84ba1f1d061f888be6ca7c162a43985483232152b5e152ab47e2",
+      "path": "src/utils/curves.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "c29292c7cb0029065d6aa9c14716279330c6c8c3973b0cf53f331267621a9b35",
+      "old_sha256": "1c81efc0587dbf253f9ee4c43ba840c11c0872e165f3be7eb6680c8d40912148",
+      "path": "src/utils/decoder_info.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "d2ec268e3bb8658507c45b5466066f225101efbbb50fb71ac6add0110833cac3",
+      "old_sha256": "f245e420f1c901c547428507f9c4517d787e1f5fbce489bc0a9d46949f433af9",
+      "path": "src/utils/init_close_utils.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "46250fc100e035dd9b7bc64f43833e501e2704dc7b227254f372ffe24220972b",
+      "old_sha256": "cbc69286856d9fe7dfe833d35e143f76ba26a0ca9121352e141bf68364bcfeca",
+      "path": "src/utils/open.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "14726c3643c2160cbfc20a42f4367fda3af3e0110d3b991a4b0dec972642e7b7",
+      "old_sha256": "df0623853155461b19a3259828a00cd2f1b53cd593306827efa7889b606e2729",
+      "path": "src/utils/phaseone_processing.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "fc1113eae54f414857ffc504af7f1932d23ed8859a8afc447d0d035ab805e13e",
+      "old_sha256": "87c84078a9592b3774bb89740044fd2578e76c1c61a44c801722105743c0a86d",
+      "path": "src/utils/read_utils.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "7300fcf95e3aff8ff3930a1ca72888c3a1f235c71ecf7af452129703dea9d0b6",
+      "old_sha256": "782a8fe24bae94f0c064e71b4b696071c520bb730fd51414087635fa8e8ee4bd",
+      "path": "src/utils/thumb_utils.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "07e497e51637026b2ea1002616341b28ae46842e946753c4b120acef9c86e42c",
+      "old_sha256": "61d3fda9d20a8263bbb5b9b09a41c0c37d2729763cf4b1742fa63a784651ce73",
+      "path": "src/utils/utils_dcraw.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "177561a62ae146d400a5596aee50bfcd5d5384d9bf267013d2d3bef6a463bf48",
+      "old_sha256": "a3d6fbce952d0c61b262252544d238cf8e6304fbe2b7b6fd5998bc7fc7b37b32",
+      "path": "src/utils/utils_libraw.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "a044ad40948b913b82d23da3af709285750ce55e2e51f5b49c9682ccc6bc42ef",
+      "old_sha256": "b4052e42ea8444fde9ec99eb6a21576521354cff25f1220003836495fa314c76",
+      "path": "src/write/apply_profile.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "09d39bbd7586bad72895927a4e65f5e9000326cf7f12c331b4d2e06d697a0db5",
+      "old_sha256": "1159b342c8d2baa60c5f2072b2aa0d5b52e78a92a8e112853baa6d696d0257ba",
+      "path": "src/write/file_write.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "2d8c1c9c7607defadc7b899f5d5b49607048c5b59e89c27cffdcb58c0bb2a572",
+      "old_sha256": "830a24b827e7913f522f43b34162164fa30c392d1450ea17b985aefcba181f4c",
+      "path": "src/write/tiff_writer.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "dbd08f1f5ef1809080ff85082f050253c97436397ba28f662f337984feee27a1",
+      "old_sha256": "e4f8d4cd75379a3af3827d2794a03773afffa27a7356bbe0cdb841e753cb10dc",
+      "path": "src/write/write_ph.cpp"
+    },
+    {
+      "kind": "opening_license_comment_only",
+      "new_sha256": "223f6562a30e6b224d00c31504f8d8580c8ed56d423dfe14bc44b66f619fc4b6",
+      "old_sha256": "61835d4e20c438ee981d2377587221ca879560084bafab81cb10d877c0fdd7ae",
+      "path": "src/x3f/x3f_parse_process.cpp"
+    },
+    {
+      "kind": "current_html_license_notice_only",
+      "new_sha256": "44566a6a64ce513c4c74faa43da1d58eed9e0774afdfd9b98adda7513faa535a",
+      "old_sha256": "cedd8eae16a7ff15d707cf9252629be31e24d233271824bf8ea223c5da3d76fc",
+      "path": "doc/index.html"
+    },
+    {
+      "kind": "source_distribution_docs_list",
+      "new_sha256": "dde41329dc02aae08af794e9833703748022c84a7b090bba353ae253d67d338e",
+      "old_sha256": "d00767ccc91f29a0f77dc3f4f1ef24a8c530f7c8601f338f93404bf229b70f34",
+      "path": "Makefile.am"
+    },
+    {
+      "kind": "source_distribution_docs_list",
+      "new_sha256": "b369ab5839890b058191c91d790c4db5210e96c239c065565da87340b9fc443b",
+      "old_sha256": "62ad61c22827907b39f767726368557507c65b4de93ef1ce8d2e39cb9361b050",
+      "path": "Makefile.in"
+    }
+  ],
+  "current_notices_changed": 113,
+  "election_date": "2026-12-22",
+  "gpl_text_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+  "historical_licence_files_unchanged": {
+    "Changelog.txt": "ca3fcc9f9ec836c20f4463877970c6ba53ba71bc35673c22ef10a1277c2573f9",
+    "LICENSE.CDDL": "0e3098d2d54a12434715f6679ea408d57da5e8d613c385c58ecc6fe5d30cc81f",
+    "LICENSE.LGPL": "eea173a556abac0370461e57e12aab266894ea6be3874c2be05fd87871f75449"
+  },
+  "opening_comments": 110,
+  "packaging_lists_changed": 2,
+  "remaining_LGPL_references": {
+    "Changelog.txt": [
+      "- LibRaw is now dual-licensed: LGPL 2.1 or CDDL 1.0",
+      "+ LGPL 2.1 (http://www.gnu.org/licenses/lgpl-2.1.html)",
+      "It is possible to change licensig too (e.g. from LGPL to CDDL",
+      "for LibRaw-Lite users and from LibRaw License to LGPL or CDDL"
+    ],
+    "LICENSE.LGPL": [
+      "GNU LESSER GENERAL PUBLIC LICENSE",
+      "This license, the Lesser General Public License, applies to some",
+      "software only, so we use the Lesser General Public License.",
+      "Although the Lesser General Public License is Less protective of the",
+      "GNU LESSER GENERAL PUBLIC LICENSE",
+      "this Lesser General Public License (also called \"this License\").",
+      "versions of the Lesser General Public License from time to time."
+    ],
+    "Makefile.am": [
+      "LICENSE.LGPL \\"
+    ],
+    "Makefile.in": [
+      "LICENSE.LGPL \\"
+    ],
+    "PHOTOFRAME-GPL-ELECTION.md": [
+      "The upstream unmodified LibRaw 0.22.1 publication offers LGPL 2.1 or CDDL",
+      "1.0. For this particular distributed copy, the LGPL 2.1 choice was made",
+      "and, pursuant to LGPL 2.1 Section 3, the terms of GNU GPL version 3",
+      "are retained. The original LICENSE.LGPL, LICENSE.CDDL and Changelog.txt"
+    ]
+  },
+  "total_final_files": 246,
+  "total_original_files": 244
+}

@@ -326,3 +326,25 @@ dialog pre { max-height: 55vh; overflow: auto; white-space: pre-wrap; overflow-w
   .settings-scroll .grid, .settings-scroll .reference-buttons { gap: 5px; }
   .settings-scroll .queue-controls button { padding-inline: 6px; }
 }
+
+/* Small Android viewports: keep independent branding and controls inside the screen. */
+main { min-width: 0; }
+main > header { min-width: 0; }
+header h1 { min-width: 0; overflow-wrap: anywhere; }
+.settings-scroll, .settings, .actions, .actions-inner, .actions-buttons { min-width: 0; }
+.settings-scroll { overflow-x: hidden; }
+.actions-buttons { flex-wrap: wrap; }
+.actions-buttons > * { min-width: 0; }
+@media (max-width: 520px) {
+  main > header { flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; }
+  main > header h1 { flex: 1 0 100%; margin: 0; font-size: clamp(1.15rem, 5.4vw, 1.6rem); letter-spacing: .025em; }
+  main > header .import { flex: 1 1 auto; min-width: 0; white-space: normal; text-align: center; }
+  .preset-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .preset-row > label { grid-column: 1 / -1; min-width: 0; }
+  .settings { grid-template-columns: minmax(0, 1fr); }
+  .settings select, .settings input, .cs-button { min-width: 0; }
+  .range-heading > label { min-width: 0; overflow-wrap: anywhere; }
+  .actions-buttons > .button { white-space: normal; overflow-wrap: anywhere; }
+}
+/* Photo-only pinch zoom; clipping is handled by viewer/photo-stage. */
+#preview, #fullscreen-preview { touch-action: none; transform-origin: center; }

@@ -1,0 +1,513 @@
+{
+  "source_archive_sha256": "0f8655a1f5ada95aedc39476e538ba6d21ec52bb0431aa52593c4e3e1b5d2668",
+  "source_archive_deterministic_replay": true,
+  "object_count": 80,
+  "object_equal_count": 80,
+  "objects": [
+    {
+      "object": "aahd_demosaic_20.o",
+      "original_sha": "f27ac5696f0c94de58dc5a9332e1378c498309857941f72646c97ba4442a8d32",
+      "elected_sha": "f27ac5696f0c94de58dc5a9332e1378c498309857941f72646c97ba4442a8d32",
+      "equal": true
+    },
+    {
+      "object": "adobepano_28.o",
+      "original_sha": "a467dbeab2e8f5a1c7047859a6faf95414f655028a0e099ccdeac99320df2ece",
+      "elected_sha": "a467dbeab2e8f5a1c7047859a6faf95414f655028a0e099ccdeac99320df2ece",
+      "equal": true
+    },
+    {
+      "object": "ahd_demosaic_21.o",
+      "original_sha": "09f2ec6f79836b5eaec3d444a32dd2d302c7548305d6717e47e94af74443c2e9",
+      "elected_sha": "09f2ec6f79836b5eaec3d444a32dd2d302c7548305d6717e47e94af74443c2e9",
+      "equal": true
+    },
+    {
+      "object": "apply_profile_74.o",
+      "original_sha": "69cc1fe690a8156987561952534198f41b60c41a8293732307e44a40f97a2d93",
+      "elected_sha": "69cc1fe690a8156987561952534198f41b60c41a8293732307e44a40f97a2d93",
+      "equal": true
+    },
+    {
+      "object": "aspect_ratio_52.o",
+      "original_sha": "6a98e68a26897419b616e2f61c03d0f60476a901b141dc8fdb6186422dc27bb9",
+      "elected_sha": "6a98e68a26897419b616e2f61c03d0f60476a901b141dc8fdb6186422dc27bb9",
+      "equal": true
+    },
+    {
+      "object": "cameralist_61.o",
+      "original_sha": "41059eed778a616f08619f03fb260e00ee83c441deb9ddb3691a9259f07be4a7",
+      "elected_sha": "41059eed778a616f08619f03fb260e00ee83c441deb9ddb3691a9259f07be4a7",
+      "equal": true
+    },
+    {
+      "object": "canon_29.o",
+      "original_sha": "8f11cf05284c4e7787d8b72081f278ede30af03152f158fee5a8e7ddcfa48d16",
+      "elected_sha": "8f11cf05284c4e7787d8b72081f278ede30af03152f158fee5a8e7ddcfa48d16",
+      "equal": true
+    },
+    {
+      "object": "canon_600_2.o",
+      "original_sha": "c62bd0aac7bc0e1787512af61f8231b49106dea8e9be28fd524adba9b7b6c122",
+      "elected_sha": "c62bd0aac7bc0e1787512af61f8231b49106dea8e9be28fd524adba9b7b6c122",
+      "equal": true
+    },
+    {
+      "object": "ciff_30.o",
+      "original_sha": "b5f0860da770e4fca64709a7ebe8de379a0f0fc3b594fd5a8a252321e0f87efa",
+      "elected_sha": "b5f0860da770e4fca64709a7ebe8de379a0f0fc3b594fd5a8a252321e0f87efa",
+      "equal": true
+    },
+    {
+      "object": "colorconst_62.o",
+      "original_sha": "2cf41e599ced42c65ea9d98619a1845acda000aa50dcdeef7f8f03c87395d08f",
+      "elected_sha": "2cf41e599ced42c65ea9d98619a1845acda000aa50dcdeef7f8f03c87395d08f",
+      "equal": true
+    },
+    {
+      "object": "colordata_63.o",
+      "original_sha": "eb58ea9319d7765682af171d81b3411d5d3d19f199d95e2bf4013c9ce2d222dd",
+      "elected_sha": "eb58ea9319d7765682af171d81b3411d5d3d19f199d95e2bf4013c9ce2d222dd",
+      "equal": true
+    },
+    {
+      "object": "core-new.o",
+      "original_sha": "692ca7a64faee086622e7c20326f4705b03a362306bb4a32fdb064c88d4533c8",
+      "elected_sha": "692ca7a64faee086622e7c20326f4705b03a362306bb4a32fdb064c88d4533c8",
+      "equal": true
+    },
+    {
+      "object": "cr3_parser_31.o",
+      "original_sha": "626fccc125489f22308f6f80df796f1ecd0d284e2db651ec86fe15f7bdff0688",
+      "elected_sha": "626fccc125489f22308f6f80df796f1ecd0d284e2db651ec86fe15f7bdff0688",
+      "equal": true
+    },
+    {
+      "object": "crx_3.o",
+      "original_sha": "1e095b72ba642b1b3ecf9a34680f79c13cde2d9a7f95c8dd8ad3c4a92bad1499",
+      "elected_sha": "1e095b72ba642b1b3ecf9a34680f79c13cde2d9a7f95c8dd8ad3c4a92bad1499",
+      "equal": true
+    },
+    {
+      "object": "curves_65.o",
+      "original_sha": "cd8d0ef57f7326e537fe49789b08f364bafcf42deb9cd1adbfeaa29150939a36",
+      "elected_sha": "cd8d0ef57f7326e537fe49789b08f364bafcf42deb9cd1adbfeaa29150939a36",
+      "equal": true
+    },
+    {
+      "object": "dcb_demosaic_22.o",
+      "original_sha": "42531645ddad83174d3e4227e8a5ebafef5f617a5df7960c9cb3aff85edf3194",
+      "elected_sha": "42531645ddad83174d3e4227e8a5ebafef5f617a5df7960c9cb3aff85edf3194",
+      "equal": true
+    },
+    {
+      "object": "dcraw_process_53.o",
+      "original_sha": "2b6743a0521aeddba5aa68873a31638f897d2d95bcde71f93830187d2d57f7fe",
+      "elected_sha": "2b6743a0521aeddba5aa68873a31638f897d2d95bcde71f93830187d2d57f7fe",
+      "equal": true
+    },
+    {
+      "object": "decoder_info_66.o",
+      "original_sha": "cd3f927516bb5a1e473a06877c2b92bfcbcd1523600b19b3bfbf798b5f594e65",
+      "elected_sha": "cd3f927516bb5a1e473a06877c2b92bfcbcd1523600b19b3bfbf798b5f594e65",
+      "equal": true
+    },
+    {
+      "object": "decoders_dcraw_5.o",
+      "original_sha": "ef8349564909942bd6603fcf124a422f8731e81b9a64bc280b7871afa5c507bc",
+      "elected_sha": "ef8349564909942bd6603fcf124a422f8731e81b9a64bc280b7871afa5c507bc",
+      "equal": true
+    },
+    {
+      "object": "decoders_libraw_10.o",
+      "original_sha": "8e64e711f1ec43377eb26f17c61da44371dd80fa6a03cb0e36f4e699eca43fb3",
+      "elected_sha": "8e64e711f1ec43377eb26f17c61da44371dd80fa6a03cb0e36f4e699eca43fb3",
+      "equal": true
+    },
+    {
+      "object": "decoders_libraw_dcrdefs_8.o",
+      "original_sha": "ec39757bcbc5f2ebf0bb64d63ac1345a879e08100e66ed3867de9d8c79b1038f",
+      "elected_sha": "ec39757bcbc5f2ebf0bb64d63ac1345a879e08100e66ed3867de9d8c79b1038f",
+      "equal": true
+    },
+    {
+      "object": "dht_demosaic_23.o",
+      "original_sha": "e4706a499963ce2d23ba73fa75a6f0f4eade600b5b61e7c432d5d0b9631e3140",
+      "elected_sha": "e4706a499963ce2d23ba73fa75a6f0f4eade600b5b61e7c432d5d0b9631e3140",
+      "equal": true
+    },
+    {
+      "object": "dng_11.o",
+      "original_sha": "608512dafe1318804d691cc02e058788e3cd2b5f9d493b3611d7b137360bf76e",
+      "elected_sha": "608512dafe1318804d691cc02e058788e3cd2b5f9d493b3611d7b137360bf76e",
+      "equal": true
+    },
+    {
+      "object": "dngsdk_glue_26.o",
+      "original_sha": "15ec25700dc5c6ea804127c49eecccc9cf69894f9a23f22e6dc3c26363cff176",
+      "elected_sha": "15ec25700dc5c6ea804127c49eecccc9cf69894f9a23f22e6dc3c26363cff176",
+      "equal": true
+    },
+    {
+      "object": "epson_32.o",
+      "original_sha": "4307ee4d1eea23f81e98f7ee432100e4969703e3d9f5f27ab177c4c9f76441b6",
+      "elected_sha": "4307ee4d1eea23f81e98f7ee432100e4969703e3d9f5f27ab177c4c9f76441b6",
+      "equal": true
+    },
+    {
+      "object": "exif_gps_33.o",
+      "original_sha": "d5927acd3981518aa1cd1f63b4533f34234577d798ced8e86e02cc01a7bd84c2",
+      "elected_sha": "d5927acd3981518aa1cd1f63b4533f34234577d798ced8e86e02cc01a7bd84c2",
+      "equal": true
+    },
+    {
+      "object": "ext_preprocess_58.o",
+      "original_sha": "8b745bc5a06f51bdbcd4a864fdb4400b777e3a431e4cf34a9ff073404c88e114",
+      "elected_sha": "8b745bc5a06f51bdbcd4a864fdb4400b777e3a431e4cf34a9ff073404c88e114",
+      "equal": true
+    },
+    {
+      "object": "file_write_75.o",
+      "original_sha": "2745d93ced9c3c97528e58bc762189128525694a835d82880fb8d24eb7071a8f",
+      "elected_sha": "2745d93ced9c3c97528e58bc762189128525694a835d82880fb8d24eb7071a8f",
+      "equal": true
+    },
+    {
+      "object": "fp_dng_12.o",
+      "original_sha": "778c8098e4f28c7d6fedef4862f4dbce7c646d9915f41dad135e055c8636e14b",
+      "elected_sha": "778c8098e4f28c7d6fedef4862f4dbce7c646d9915f41dad135e055c8636e14b",
+      "equal": true
+    },
+    {
+      "object": "fuji_34.o",
+      "original_sha": "308b267c232413f756a28ec77acd336e95d4a8fd1607e4f7175d9cffb65a8039",
+      "elected_sha": "308b267c232413f756a28ec77acd336e95d4a8fd1607e4f7175d9cffb65a8039",
+      "equal": true
+    },
+    {
+      "object": "fuji_compressed_13.o",
+      "original_sha": "8635a6ff3b6f6bdb85cd58497d3654834bf7917f0a472e91835d6c972a3918aa",
+      "elected_sha": "8635a6ff3b6f6bdb85cd58497d3654834bf7917f0a472e91835d6c972a3918aa",
+      "equal": true
+    },
+    {
+      "object": "generic_14.o",
+      "original_sha": "d6ad9f397981b6526700c9a12d0a24e0130f69b18729baadb89931b5e5ad8bf7",
+      "elected_sha": "d6ad9f397981b6526700c9a12d0a24e0130f69b18729baadb89931b5e5ad8bf7",
+      "equal": true
+    },
+    {
+      "object": "hasselblad_model_46.o",
+      "original_sha": "6dba03cfb267331ec1120c19ee097a6555131459cdb756904e01666a7ee33954",
+      "elected_sha": "6dba03cfb267331ec1120c19ee097a6555131459cdb756904e01666a7ee33954",
+      "equal": true
+    },
+    {
+      "object": "identify_36.o",
+      "original_sha": "6e93b282c6bc79373237951e65b6ff5190b404b44461fb3fdd803e77c8f8fc1a",
+      "elected_sha": "6e93b282c6bc79373237951e65b6ff5190b404b44461fb3fdd803e77c8f8fc1a",
+      "equal": true
+    },
+    {
+      "object": "identify_tools_35.o",
+      "original_sha": "462b09b08749a7d1230a44b597e83f83e9f217f4a00818ba2f2f23c4b48d7aee",
+      "elected_sha": "462b09b08749a7d1230a44b597e83f83e9f217f4a00818ba2f2f23c4b48d7aee",
+      "equal": true
+    },
+    {
+      "object": "init_close_utils_67.o",
+      "original_sha": "a8b9a4079f246d504863ab7347eb0e2a2a0a309f2932d9d39ccab857ed4a0750",
+      "elected_sha": "a8b9a4079f246d504863ab7347eb0e2a2a0a309f2932d9d39ccab857ed4a0750",
+      "equal": true
+    },
+    {
+      "object": "kodak_37.o",
+      "original_sha": "4607389f3de3491f1b17890f1c7f49515a86899f97d4dc503ed3b139f1bba482",
+      "elected_sha": "4607389f3de3491f1b17890f1c7f49515a86899f97d4dc503ed3b139f1bba482",
+      "equal": true
+    },
+    {
+      "object": "kodak_decoders_15.o",
+      "original_sha": "b5213819eb3e81f99bdad8558303b07d01bd99bc293d26d422ee5a3a5c129a0c",
+      "elected_sha": "b5213819eb3e81f99bdad8558303b07d01bd99bc293d26d422ee5a3a5c129a0c",
+      "equal": true
+    },
+    {
+      "object": "leica_38.o",
+      "original_sha": "dbfd94bf6727400ef796124181d40d181ad8c3466bf2e117cd34103413224004",
+      "elected_sha": "dbfd94bf6727400ef796124181d40d181ad8c3466bf2e117cd34103413224004",
+      "equal": true
+    },
+    {
+      "object": "libraw_c_api_0.o",
+      "original_sha": "219d7dcfe822ebda4c3ddfb5fc9de20d66e6129966e5949c7cacadb07ddeac1d",
+      "elected_sha": "219d7dcfe822ebda4c3ddfb5fc9de20d66e6129966e5949c7cacadb07ddeac1d",
+      "equal": true
+    },
+    {
+      "object": "libraw_datastream_1.o",
+      "original_sha": "cbe9e0b31c192576ffb74c1c39a9469ca3eb22beafac7c8b246bd05bd62e6619",
+      "elected_sha": "cbe9e0b31c192576ffb74c1c39a9469ca3eb22beafac7c8b246bd05bd62e6619",
+      "equal": true
+    },
+    {
+      "object": "load_mfbacks_16.o",
+      "original_sha": "0f2f03381b3135290b62526fd104db012462fbf82d9af38238d13b993a27022c",
+      "elected_sha": "0f2f03381b3135290b62526fd104db012462fbf82d9af38238d13b993a27022c",
+      "equal": true
+    },
+    {
+      "object": "losslessjpeg_7.o",
+      "original_sha": "9bae316ac0cbf06c1d32ca0d70fcd5afda581cfb7cf7797371e656eebc7e6d3f",
+      "elected_sha": "9bae316ac0cbf06c1d32ca0d70fcd5afda581cfb7cf7797371e656eebc7e6d3f",
+      "equal": true
+    },
+    {
+      "object": "makernotes_39.o",
+      "original_sha": "7f640fdae0a2f6e51385ee54ec4d48c38ea8e9ff2c725e3ad1c4328dc609bd4a",
+      "elected_sha": "7f640fdae0a2f6e51385ee54ec4d48c38ea8e9ff2c725e3ad1c4328dc609bd4a",
+      "equal": true
+    },
+    {
+      "object": "mediumformat_40.o",
+      "original_sha": "f06c8e0d70c3d8071c9b0ae91d9f4c7e807a4273d1516e793fef03e1770a610e",
+      "elected_sha": "f06c8e0d70c3d8071c9b0ae91d9f4c7e807a4273d1516e793fef03e1770a610e",
+      "equal": true
+    },
+    {
+      "object": "mem_image_54.o",
+      "original_sha": "8343f67b35187092005ab4bd5bf2f10b2de4aed65850e4bc56c93ae700cad120",
+      "elected_sha": "8343f67b35187092005ab4bd5bf2f10b2de4aed65850e4bc56c93ae700cad120",
+      "equal": true
+    },
+    {
+      "object": "minolta_41.o",
+      "original_sha": "b03abdbb8239b955d62031e433a0cac72a9f51159f7586590d3a916fc64d39a4",
+      "elected_sha": "b03abdbb8239b955d62031e433a0cac72a9f51159f7586590d3a916fc64d39a4",
+      "equal": true
+    },
+    {
+      "object": "misc_demosaic_24.o",
+      "original_sha": "74f07ab8a921dc24f60b7bfa9e030090c8d04392b5c4cbd11927be98c443f0ea",
+      "elected_sha": "74f07ab8a921dc24f60b7bfa9e030090c8d04392b5c4cbd11927be98c443f0ea",
+      "equal": true
+    },
+    {
+      "object": "misc_parsers_42.o",
+      "original_sha": "013f08e1cc682e6c948d4b25a314df7a571f0cdc340f61e1ca993a90de92362a",
+      "elected_sha": "013f08e1cc682e6c948d4b25a314df7a571f0cdc340f61e1ca993a90de92362a",
+      "equal": true
+    },
+    {
+      "object": "nikon_43.o",
+      "original_sha": "0e9695a70a58e097dc32905b6684bbdbc55f070afad153bd811c375aee26be46",
+      "elected_sha": "0e9695a70a58e097dc32905b6684bbdbc55f070afad153bd811c375aee26be46",
+      "equal": true
+    },
+    {
+      "object": "normalize_model_44.o",
+      "original_sha": "ba427865c32de562d0f3665dda5b5eab9874fd3dd957df5958f1cc724e4cdb49",
+      "elected_sha": "ba427865c32de562d0f3665dda5b5eab9874fd3dd957df5958f1cc724e4cdb49",
+      "equal": true
+    },
+    {
+      "object": "olympus14_9.o",
+      "original_sha": "abe4cd5b1aa9fcb3cb4671b43cf22856a7f5d57b18be9d726ae6178985780823",
+      "elected_sha": "abe4cd5b1aa9fcb3cb4671b43cf22856a7f5d57b18be9d726ae6178985780823",
+      "equal": true
+    },
+    {
+      "object": "olympus_45.o",
+      "original_sha": "433b624cd7ebee115d8c853cf0dcb0be4e095c9b6fa87efb7d7f1131d2fdb58d",
+      "elected_sha": "433b624cd7ebee115d8c853cf0dcb0be4e095c9b6fa87efb7d7f1131d2fdb58d",
+      "equal": true
+    },
+    {
+      "object": "open_68.o",
+      "original_sha": "76f105a0bcae08da0aba0efccf95126dadf9cbe1f6897b7cb364ec88e613a3c1",
+      "elected_sha": "76f105a0bcae08da0aba0efccf95126dadf9cbe1f6897b7cb364ec88e613a3c1",
+      "equal": true
+    },
+    {
+      "object": "p1_47.o",
+      "original_sha": "8d91086723a13eda6e4141de20efd725bf42f15a99477228b732d1aefb0656f8",
+      "elected_sha": "8d91086723a13eda6e4141de20efd725bf42f15a99477228b732d1aefb0656f8",
+      "equal": true
+    },
+    {
+      "object": "pana8_4.o",
+      "original_sha": "80191e1320fd1df1acb95891cd803789efebe265f3cb4c52bd08ac94276fdd24",
+      "elected_sha": "80191e1320fd1df1acb95891cd803789efebe265f3cb4c52bd08ac94276fdd24",
+      "equal": true
+    },
+    {
+      "object": "pentax_48.o",
+      "original_sha": "f80cc2fa418d05d0ced4b77a23a882e9d8b8a92e271274e2c8748bc70d2a0b69",
+      "elected_sha": "f80cc2fa418d05d0ced4b77a23a882e9d8b8a92e271274e2c8748bc70d2a0b69",
+      "equal": true
+    },
+    {
+      "object": "phaseone_processing_69.o",
+      "original_sha": "e1d3fc74a876cc3c302a1bd44d384efe15924e1d49e8fb4874ac83f1f2e75a86",
+      "elected_sha": "e1d3fc74a876cc3c302a1bd44d384efe15924e1d49e8fb4874ac83f1f2e75a86",
+      "equal": true
+    },
+    {
+      "object": "postprocessing_aux_55.o",
+      "original_sha": "3c1cbe5bfd4f12ac3de97f3e2454bfcfdbdab93740135bd9f47c13c63814c699",
+      "elected_sha": "3c1cbe5bfd4f12ac3de97f3e2454bfcfdbdab93740135bd9f47c13c63814c699",
+      "equal": true
+    },
+    {
+      "object": "postprocessing_utils_57.o",
+      "original_sha": "42fd879022752227e0baa4ef8232ca56f4e7008f80f472a5add39e310cef1328",
+      "elected_sha": "42fd879022752227e0baa4ef8232ca56f4e7008f80f472a5add39e310cef1328",
+      "equal": true
+    },
+    {
+      "object": "postprocessing_utils_dcrdefs_56.o",
+      "original_sha": "fb1569b73cf8f54bf4dde1d104c0e3cfd1cb317e2593534cbca60691bf2e372e",
+      "elected_sha": "fb1569b73cf8f54bf4dde1d104c0e3cfd1cb317e2593534cbca60691bf2e372e",
+      "equal": true
+    },
+    {
+      "object": "raw2image_59.o",
+      "original_sha": "0794f833d0ea96fb9652731319940c5137b70056330a596c98f2bd72b5c2ffd4",
+      "elected_sha": "0794f833d0ea96fb9652731319940c5137b70056330a596c98f2bd72b5c2ffd4",
+      "equal": true
+    },
+    {
+      "object": "rawspeed_glue_27.o",
+      "original_sha": "69cc1fe690a8156987561952534198f41b60c41a8293732307e44a40f97a2d93",
+      "elected_sha": "69cc1fe690a8156987561952534198f41b60c41a8293732307e44a40f97a2d93",
+      "equal": true
+    },
+    {
+      "object": "read_utils_70.o",
+      "original_sha": "0c69e52334b42d2e51b85cd946381324451750c07c7efb351ad28ca7991bd2de",
+      "elected_sha": "0c69e52334b42d2e51b85cd946381324451750c07c7efb351ad28ca7991bd2de",
+      "equal": true
+    },
+    {
+      "object": "samsung_49.o",
+      "original_sha": "d89aa9bbf255add456fc33bee6ebcc20442037ef6ef26aea61f19a0e0ae34a1c",
+      "elected_sha": "d89aa9bbf255add456fc33bee6ebcc20442037ef6ef26aea61f19a0e0ae34a1c",
+      "equal": true
+    },
+    {
+      "object": "smal_17.o",
+      "original_sha": "939339bb662f7a35dcd051bb76a727559d406366feb9945a21b47be338b38a77",
+      "elected_sha": "939339bb662f7a35dcd051bb76a727559d406366feb9945a21b47be338b38a77",
+      "equal": true
+    },
+    {
+      "object": "sony_50.o",
+      "original_sha": "51da867119ecb582a2ef214682a2d639a4190dfed0e61114d1fbeed25b1bef17",
+      "elected_sha": "51da867119ecb582a2ef214682a2d639a4190dfed0e61114d1fbeed25b1bef17",
+      "equal": true
+    },
+    {
+      "object": "sonycc_6.o",
+      "original_sha": "8413070e9e3e6b61b929d72495404932fb42357f4e12ba207255a3dd1f0ff04e",
+      "elected_sha": "8413070e9e3e6b61b929d72495404932fb42357f4e12ba207255a3dd1f0ff04e",
+      "equal": true
+    },
+    {
+      "object": "subtract_black_60.o",
+      "original_sha": "d896ed18e7881e9dcc6843c4ebf0adce2bb8e398e5eebba49656afd20dcc7acc",
+      "elected_sha": "d896ed18e7881e9dcc6843c4ebf0adce2bb8e398e5eebba49656afd20dcc7acc",
+      "equal": true
+    },
+    {
+      "object": "thumb_utils_71.o",
+      "original_sha": "3150fb8a055d4271f8e08de2f603b65856b64bfd9b00a39267e33bfda21f5da4",
+      "elected_sha": "3150fb8a055d4271f8e08de2f603b65856b64bfd9b00a39267e33bfda21f5da4",
+      "equal": true
+    },
+    {
+      "object": "tiff_51.o",
+      "original_sha": "4cd1dba282bfd54c1393547e2fdc5dd803e0fd2b86062f0eb2f4d5a3125cdd50",
+      "elected_sha": "4cd1dba282bfd54c1393547e2fdc5dd803e0fd2b86062f0eb2f4d5a3125cdd50",
+      "equal": true
+    },
+    {
+      "object": "tiff_writer_76.o",
+      "original_sha": "d2bee09afac9f90262066785f50abdf63d7ccd29917b7ba9afe714975940a62b",
+      "elected_sha": "d2bee09afac9f90262066785f50abdf63d7ccd29917b7ba9afe714975940a62b",
+      "equal": true
+    },
+    {
+      "object": "unpack_19.o",
+      "original_sha": "f0c8e67eb8eb0534dcf6288d89df75dc3ba221075ffd811d36cd931439e1e392",
+      "elected_sha": "f0c8e67eb8eb0534dcf6288d89df75dc3ba221075ffd811d36cd931439e1e392",
+      "equal": true
+    },
+    {
+      "object": "unpack_thumb_18.o",
+      "original_sha": "e925adc09ef122190d64457805a925f90ba0648f2897e7d91eb52b0fec9b7d9a",
+      "elected_sha": "e925adc09ef122190d64457805a925f90ba0648f2897e7d91eb52b0fec9b7d9a",
+      "equal": true
+    },
+    {
+      "object": "utils_dcraw_72.o",
+      "original_sha": "a7ccaf028b56c08b234c49f899609786d4ef412442ec419eeabc2d5ca16adaff",
+      "elected_sha": "a7ccaf028b56c08b234c49f899609786d4ef412442ec419eeabc2d5ca16adaff",
+      "equal": true
+    },
+    {
+      "object": "utils_libraw_73.o",
+      "original_sha": "ad84b2f01228d8c80f66f7c7d934b3b963b921ae705a6318c0c82f5fb749412c",
+      "elected_sha": "ad84b2f01228d8c80f66f7c7d934b3b963b921ae705a6318c0c82f5fb749412c",
+      "equal": true
+    },
+    {
+      "object": "wblists_64.o",
+      "original_sha": "3f0b8ac5776a36b357dce00bc63402b418fca81c6cf9594e7c048592f025f158",
+      "elected_sha": "3f0b8ac5776a36b357dce00bc63402b418fca81c6cf9594e7c048592f025f158",
+      "equal": true
+    },
+    {
+      "object": "x3f_parse_process_77.o",
+      "original_sha": "69cc1fe690a8156987561952534198f41b60c41a8293732307e44a40f97a2d93",
+      "elected_sha": "69cc1fe690a8156987561952534198f41b60c41a8293732307e44a40f97a2d93",
+      "equal": true
+    },
+    {
+      "object": "x3f_utils_patched_78.o",
+      "original_sha": "69cc1fe690a8156987561952534198f41b60c41a8293732307e44a40f97a2d93",
+      "elected_sha": "69cc1fe690a8156987561952534198f41b60c41a8293732307e44a40f97a2d93",
+      "equal": true
+    },
+    {
+      "object": "xtrans_demosaic_25.o",
+      "original_sha": "505f7c264fb377ebdac68788ec1affc6831638d252cd79f8bb5d7562272242cf",
+      "elected_sha": "505f7c264fb377ebdac68788ec1affc6831638d252cd79f8bb5d7562272242cf",
+      "equal": true
+    }
+  ],
+  "assets": [
+    {
+      "name": "raw-core.js",
+      "original_sha": "671677ddab7338abcdba07f3af602d40948ade96b01e6ea675c768f14499a608",
+      "elected_sha": "671677ddab7338abcdba07f3af602d40948ade96b01e6ea675c768f14499a608",
+      "equal": true,
+      "bytes": 73799
+    },
+    {
+      "name": "raw-core.wasm",
+      "original_sha": "358272b339b5e8f65de9801f34a3668ad60d47c36c671054ff5520d71d9d8999",
+      "elected_sha": "358272b339b5e8f65de9801f34a3668ad60d47c36c671054ff5520d71d9d8999",
+      "equal": true,
+      "bytes": 900257
+    },
+    {
+      "name": "worker.js",
+      "original_sha": "5c41ec5be8bf9ebe17f2cc3a8587fbc62a06ec64ca92acb9bdfe3f0ede3ab3ac",
+      "elected_sha": "5c41ec5be8bf9ebe17f2cc3a8587fbc62a06ec64ca92acb9bdfe3f0ede3ab3ac",
+      "equal": true,
+      "bytes": 3638
+    }
+  ],
+  "all_assets_identical": true,
+  "toolchain": "Emscripten 4.0.10 / releases build 8103ffedfb0c42d231c6af6859a5a1a832260b43"
+}
