@@ -1,0 +1,6 @@
+# Third-party notices
+- ExifReader 4.57.0 - Mattias Wallander and contributors, MPL-2.0. License in ../EXIFREADER-LICENSE.txt; source https://github.com/mattiasw/ExifReader/tree/v4.57.0.
+- RAWConvert WASM 0.1.1 - Anthony Greco, MIT. License in RAWCONVERT-MIT.txt; upstream source https://github.com/anthonygreco/rawconvert-wasm . The version and registry integrity are recorded in the lockfile.
+- LibRaw 0.22.1 - LibRaw LLC and contributors, dcraw origin Dave Coffin. LGPL-2.1 or CDDL-1.0 as provided upstream: https://github.com/LibRaw/LibRaw/tree/0.22.1 . The lockfile obtains the RAWConvert package with WASM from the registry. This repository does not distribute the prebuilt WASM or decoder archives. Before distributing a compiled APK, confirm applicable corresponding-source and relinking/replacement requirements and the exact decoder build provenance.
+- Vite and npm transitive build dependencies: see pinned lockfile and their own notices. This repository does not redistribute node_modules.
+- System fonts and user-imported fonts are not bundled; no converted font binaries, proprietary/camera logo artwork, or upstream mobile assets are included. Brand names identify equipment; trademarks belong to owners.

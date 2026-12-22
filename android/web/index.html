@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:; font-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Skyline PhotoFrame</title>
+</head>
+<body>
+  <main id="workspace" data-editor-section="frame">
+    <header>
+      <h1>Skyline PhotoFrame</h1>
+      <label class="import button" for="photos">选照片或 RAW</label>
+      <input id="photos" class="visually-hidden" type="file" accept="image/*,.nef,.nrw,.dng,.cr2,.cr3,.arw,.raf,.orf,.rw2,.pef,.srw,.3fr,.iiq,.mos,.rwl,.x3f" multiple>
+      <button id="open-settings" class="plain-button header-settings" type="button">设置</button>
+    </header>
+
+    <section id="viewer" class="viewer" aria-label="印框预览">
+      <div id="empty"><span aria-hidden="true"></span><p>选择照片或 RAW，可一次导入多张</p></div>
+      <canvas id="preview" aria-label="印框预览，点按全屏" role="button" tabindex="0" hidden></canvas>
+      <div id="preview-tools" class="preview-tools" hidden>
+        <button id="preview-size" class="portrait-only" type="button" aria-pressed="false">缩小</button>
+        <button id="resize-landscape-preview" class="landscape-only" type="button" aria-controls="preview-width-editor" aria-expanded="false">调整宽度</button>
+        <button id="open-crop" type="button">裁切</button>
+        <button id="open-fullscreen" type="button">全屏</button>
+      </div>
+    </section>
+    <section id="preview-height-editor" class="settings preview-height-editor" aria-label="预览高度" hidden>
+      <div class="range">
+        <div class="range-heading">
+          <label for="preview-height">预览高度</label>
+          <span class="range-value"><input data-range="preview-height" type="text" inputmode="decimal" aria-label="预览高度数值"><span aria-hidden="true">%</span></span>
+          <button id="finish-preview-height" class="plain-button" type="button">完成</button>
+        </div>
+        <div class="range-track"><input id="preview-height" type="range" min="24" max="50" step="0.1" value="43"><span class="range-hit" aria-hidden="true"></span></div>
+      </div>
+    </section>
+    <div id="photo-list" class="photo-list" hidden>
+      <div id="photo-strip" aria-label="已选照片"></div>
+      <button id="choose-export" class="plain-button" type="button" aria-label="选择照片批量导出" aria-pressed="false" hidden>选择</button>
+    </div>
+    <div class="editor-pane">
+    <nav id="editor-sections" class="landscape-only editor-sections" aria-label="编辑分类">
+      <button type="button" data-editor-target="frame" aria-pressed="true">印框</button>
+      <button type="button" data-editor-target="watermark" aria-pressed="false">水印</button>
+      <button type="button" data-editor-target="templates" aria-pressed="false">模板</button>
+      <button id="photo-section-button" type="button" data-editor-target="photos" aria-pressed="false" disabled>照片</button>
+    </nav>
+    <div id="settings-scroll" class="settings-scroll" role="region" aria-label="印框设置">
+    <section id="preview-width-editor" class="settings preview-width-editor landscape-only" aria-label="横屏预览宽度" hidden>
+      <div class="range">
+        <div class="range-heading">
+          <label for="preview-width">预览宽度</label>
+          <span class="range-value"><input data-range="preview-width" type="text" inputmode="decimal" aria-label="横屏预览宽度数值"><span aria-hidden="true">%</span></span>
+          <button id="finish-preview-width" class="plain-button" type="button">完成</button>
+        </div>
+        <div class="range-track"><input id="preview-width" type="range" min="38" max="58" step="0.1" value="52"><span class="range-hit" aria-hidden="true"></span></div>
+      </div>
+    </section>
+    <div data-editor-panel="photos">
+    <section id="queue-controls" class="queue-controls" aria-label="照片队列" hidden>
+      <span id="queue-count"></span>
+      <button id="inspect-metadata" type="button">相机信息</button>
+      <button id="remove-photo" type="button">移除当前</button>
+      <button id="clear-queue" type="button">清空队列</button>
+    </section>
+    <section id="reference" class="settings reference" aria-labelledby="reference-title" hidden>
+      <h2 id="reference-title">相机信息来源</h2>
+      <p id="reference-status" class="hint" aria-live="polite">JPG 缺少拍摄参数时，可以选择对应的 Nikon NEF 原片。</p>
+      <div class="reference-buttons">
+        <button id="select-reference" class="button secondary" type="button">选择配对 NEF</button>
+        <button id="clear-reference" class="button secondary" type="button" hidden>移除</button>
+      </div>
+      <input id="raw-file" type="file" hidden>
+    </section>
+    </div>
+
+    <section class="settings" data-editor-panel="frame" aria-labelledby="frame-title">
+      <h2 id="frame-title">印框</h2>
+      <div class="preset-row">
+        <label>印框预设<select id="preset-select"></select></label>
+        <button id="apply-preset" class="plain-button" type="button">套用</button>
+        <button id="save-preset" class="plain-button" type="button">存为预设</button>
+      </div>
+      <button id="save-with-preset" class="plain-button" type="button" hidden>套用并保存当前照片</button>
+      <button id="copy-photo-style" class="plain-button" type="button" hidden>统一全部照片的印框</button>
+      <p id="preset-status" class="hint" role="status" hidden></p>
+      <div class="grid">
+        <label>背景<select id="background"><option value="blur">照片虚化</option><option value="solid">纯色</option></select></label>
+        <label>画幅<select id="ratio"><option value="original">原图比例</option><option value="auto-landscape">自动横向</option><option value="landscape">横向 3:2</option><option value="square">方形 1:1</option><option value="portrait">竖向 4:5</option><option value="wide">宽屏 16:9</option><option value="custom">自定义宽高比</option></select></label>
+      </div>
+      <div id="custom-ratio" class="grid" hidden>
+        <label>比例宽度<input type="number" id="ratio-w" min="0.1" max="1000" step="any" value="3" inputmode="decimal"></label>
+        <label>比例高度<input type="number" id="ratio-h" min="0.1" max="1000" step="any" value="2" inputmode="decimal"></label>
+        <button id="swap-ratio" class="plain-button" type="button">交换宽高</button>
+      </div>
+      <div id="blur-row" class="range">
+        <div class="range-heading"><label for="blur">模糊程度</label><span class="range-value"><input data-range="blur" type="text" inputmode="decimal" aria-label="模糊程度数值"><span aria-hidden="true">%</span></span></div>
+        <div class="range-track"><input id="blur" type="range" min="0" max="100" step="0.01" value="100"><span class="range-hit" aria-hidden="true"></span></div>
+      </div>
+      <label id="color-row" class="color" hidden>背景颜色<input id="color" type="color" value="#ffffff"></label>
+      <div class="range">
+        <div class="range-heading"><label for="fill">主图占比</label><span class="range-value"><input data-range="fill" type="text" inputmode="decimal" aria-label="主图占比数值"><span aria-hidden="true">%</span></span></div>
+        <div class="range-track"><input id="fill" type="range" min="10" max="100" step="0.01" value="90"><span class="range-hit" aria-hidden="true"></span></div>
+      </div>
+      <label class="check"><input id="shadow-on" type="checkbox" checked> 启用阴影</label>
+      <div id="shadow-row" class="range">
+        <div class="range-heading"><label for="shadow">阴影大小</label><span class="range-value"><input data-range="shadow" type="text" inputmode="decimal" aria-label="阴影大小数值"><span aria-hidden="true">%</span></span></div>
+        <div class="range-track"><input id="shadow" type="range" min="0" max="50" step="0.01" value="6"><span class="range-hit" aria-hidden="true"></span></div>
+      </div>
+      <details>
+        <summary>圆角、边距和导出质量</summary>
+        <label class="check"><input id="rounding-on" type="checkbox" checked> 启用圆角</label>
+        <div class="range">
+          <div class="range-heading"><label for="rounding">圆角</label><span class="range-value"><input data-range="rounding" type="text" inputmode="decimal" aria-label="圆角数值"><span aria-hidden="true">%</span></span></div>
+          <div class="range-track"><input id="rounding" type="range" min="0" max="50" step="0.01" value="2.1"><span class="range-hit" aria-hidden="true"></span></div>
+        </div>
+        <div id="quality-row" class="range">
+          <div class="range-heading"><label for="quality">有损压缩质量</label><span class="range-value"><input data-range="quality" type="text" inputmode="numeric" aria-label="导出质量数值"><span aria-hidden="true">%</span></span></div>
+          <div class="range-track"><input id="quality" type="range" min="1" max="100" value="100"><span class="range-hit" aria-hidden="true"></span></div>
+        </div>
+        <div class="grid">
+          <label>文字行间距（%）<input type="number" id="text-margin" min="0" max="100" step="0.01" value="0.4" inputmode="decimal"></label>
+          <label>最小上下边距（%）<input type="number" id="vertical-margin" min="0" max="100" step="0.01" value="0" inputmode="decimal"></label>
+        </div>
+      </details>
+    </section>
+
+    <section class="settings" data-editor-panel="watermark" aria-labelledby="watermark-panel-title">
+      <h2 id="watermark-panel-title">水印</h2>
+      <label>印框样式<select id="mark-style"><option value="templates">普通印框</option><option value="camera-strip">Osmo 风格 · 相机铭牌</option></select></label>
+      <details id="photo-mark-settings">
+        <summary>相机标志和拍摄信息</summary>
+        <div class="editor">
+          <label class="check"><input id="logo" type="checkbox" checked> 自动显示相机品牌标志</label>
+          <label class="check"><input id="capture-time" type="checkbox"> 显示拍摄日期和时间</label>
+          <label id="capture-format-row" hidden>拍摄日期样式<select id="capture-format"><option value="datetime">日期和时间</option><option value="date">仅日期</option><option value="film">胶片日期</option></select></label>
+        </div>
+        <div id="individual-watermark" class="editor" hidden>
+          <label>当前照片的品牌标志<select id="watermark-brand"><option value="auto">自动识别相机品牌</option><option value="text">仅文字</option><option value="custom">上传自己的 Logo</option></select></label>
+          <label id="watermark-custom-logo-row" hidden>选择 Logo 图片<input id="watermark-custom-logo" type="file" accept="image/*"></label>
+          <p id="watermark-custom-logo-status" class="hint" role="status" hidden></p>
+          <div id="watermark-logo-preview" class="watermark-logo-preview" hidden><img id="watermark-logo" alt=""></div>
+          <label>机型或自定义文字<input id="watermark-title" type="text" maxlength="80" placeholder="可留空" autocomplete="off"></label>
+          <label>水印补充文字<input id="watermark-details" type="text" maxlength="120" placeholder="可留空" autocomplete="off"></label>
+          <label>胶卷标识<select id="watermark-film"><option value="">不添加</option><option value="custom">自填胶卷名称</option></select></label>
+          <label id="watermark-film-text-row" hidden>胶卷名称<input id="watermark-film-text" type="text" maxlength="56" autocomplete="off"></label>
+          <label>色彩模式<select id="log-profile"><option value="auto">自动读取</option><option value="hidden">隐藏色彩模式</option></select></label>
+          <p id="log-profile-summary" class="hint" aria-live="polite" hidden></p>
+        </div>
+      </details>
+      <details id="signature-settings">
+        <summary>签名</summary>
+        <div class="editor">
+          <label>签名文字<input id="signature" type="text" maxlength="80" placeholder="可选" autocomplete="off"></label>
+          <label>签名样式<select id="signature-style"><option value="default">默认</option><option value="small">小字</option><option value="italic">斜体</option></select></label>
+        </div>
+      </details>
+      <details id="dji-telemetry-settings">
+        <summary>高度和姿态</summary>
+        <div class="editor">
+          <label class="check"><input id="dji-telemetry" type="checkbox"> 印在照片上</label>
+          <div class="grid checks" id="dji-telemetry-fields" hidden>
+            <label><input id="dji-altitude" type="checkbox" checked> 绝对高度／海拔</label>
+            <label><input id="dji-relative-height" type="checkbox" checked> 相对高度</label>
+            <label><input id="dji-horizon-roll" type="checkbox" checked> 云台横滚（地平线）</label>
+            <label><input id="dji-gimbal-pitch" type="checkbox"> 云台俯仰</label>
+            <label><input id="dji-aircraft-roll" type="checkbox"> 机身横滚</label>
+          </div>
+          <p id="dji-telemetry-summary" class="hint" aria-live="polite">选入照片后自动识别高度和姿态。</p>
+          <details id="telemetry-manual" hidden>
+            <summary>手动填写当前照片</summary>
+            <div class="editor">
+              <p class="hint">手填值优先，留空则自动识别。开启「印在照片上」后，可勾选要显示的项目。</p>
+              <div id="telemetry-manual-fields" class="grid"></div>
+              <p id="telemetry-manual-error" class="hint field-error" role="status" hidden></p>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+    <section class="settings" data-editor-panel="templates" aria-labelledby="caption-title">
+      <h2 id="caption-title">模板、参数与字体</h2>
+      <details id="template-settings"><summary>文字模板</summary><div id="template-editor" class="editor"></div></details>
+      <details id="field-settings"><summary>相机参数和自定义参数</summary><div id="field-editor" class="editor"></div></details>
+      <details id="font-settings"><summary>字体管理</summary><div id="font-editor" class="editor"></div></details>
+    </section>
+    </div>
+    </div>
+  </main>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-header settings-header">
+      <button id="back-settings" class="plain-button" type="button" hidden>返回</button>
+      <h2 id="settings-title" tabindex="-1" autofocus>设置</h2>
+      <button id="close-settings" class="plain-button" type="button">完成</button>
+    </div>
+    <div id="settings-body">
+    <nav id="settings-menu" class="settings-menu" aria-label="设置分类">
+      <button id="settings-appearance" type="button" data-settings-nav="appearance">外观</button>
+      <button id="settings-output" type="button" data-settings-nav="output">预览与输出</button>
+      <button id="settings-presets" type="button" data-settings-nav="presets">预设管理</button>
+      <button id="settings-help" type="button" data-settings-nav="help">使用说明</button>
+      <button id="settings-about" type="button" data-settings-nav="about">关于Skyline PhotoFrame</button>
+      <button id="settings-reset" type="button" data-settings-nav="reset">恢复默认设置</button>
+    </nav>
+    <section class="settings settings-page" data-settings-panel="appearance" aria-label="外观" hidden>
+      <div class="stack">
+        <label>显示模式
+          <select id="appearance-mode"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select>
+        </label>
+        <label>界面主题
+          <select id="appearance-theme"><option value="warm">暖棕</option><option value="blue">灰蓝</option><option value="forest">森林绿</option><option value="mono">黑白</option></select>
+        </label>
+        <label>屏幕方向
+          <select id="appearance-orientation"><option value="system">跟随系统</option><option value="portrait">锁定竖屏</option><option value="landscape">锁定横屏</option></select>
+        </label>
+      </div>
+    </section>
+    <section class="settings settings-page" data-settings-panel="output" aria-label="预览与输出" hidden>
+      <label>导出尺寸<select id="output-size"><option value="high">高画质 · 长边最多 9000 px</option><option value="share">分享尺寸 · 长边最多 2048 px</option></select></label>
+      <div class="grid checks">
+        <label><input id="preview-enabled" type="checkbox" checked> 实时预览</label>
+        <label><input id="auto-export" type="checkbox"> 选图后快速输出</label>
+        <label><input id="keep-exif" type="checkbox" checked> 保留照片信息（EXIF）</label>
+      </div>
+      <button id="edit-preview-height" class="plain-button settings-option portrait-only" type="button">
+        <span>展开时的预览高度</span><span id="preview-height-summary">43%</span>
+      </button>
+      <button id="edit-preview-width" class="plain-button settings-option landscape-only" type="button">
+        <span>横屏预览宽度</span><span id="preview-width-summary">52%</span>
+      </button>
+      <div id="output-directory" class="editor" hidden>
+        <p class="hint" id="directory-label">输出到相册「Skyline PhotoFrame」</p>
+        <div class="reference-buttons">
+          <button id="choose-directory" class="plain-button" type="button">选择输出目录</button>
+          <button id="open-directory" class="plain-button" type="button">打开输出位置</button>
+          <button id="default-directory" class="plain-button" type="button">恢复相册输出</button>
+        </div>
+      </div>
+    </section>
+    <section class="settings settings-page" data-settings-panel="presets" aria-label="预设管理" hidden>
+      <label>选择已保存预设<select id="manage-preset-select"></select></label>
+      <div class="reference-buttons">
+        <button id="rename-preset" class="plain-button" type="button">重命名</button>
+        <button id="delete-preset" class="plain-button" type="button">删除</button>
+        <button id="export-preset" class="plain-button" type="button">导出预设文件</button>
+        <button id="import-preset" class="plain-button" type="button">导入预设文件</button>
+        <input id="preset-import-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p id="manage-preset-status" class="hint" role="status" hidden></p>
+    </section>
+    <section id="local-help" class="settings settings-page" data-settings-panel="help" aria-label="使用说明" hidden>
+        <div class="editor">
+          <details><summary>高度、姿态和地平线</summary>
+            <p class="hint">在「水印 → 高度和姿态」查看自动识别的 GPS 海拔或设备记录的姿态。可以为当前照片手动填写，留空的项目继续自动识别。开启「印在照片上」后，只有勾选且有有效数据的项目会显示在印框上。</p>
+          </details>
+          <details><summary>识别或手选 Log</summary>
+            <p class="hint">在「水印 → 相机标志和拍摄信息 → 色彩模式」选择「自动读取」。文件明确写有 Log 记录时会显示对应名称。抽帧或后期输出丢失记录时，可以选择对应的 Log 名称。此项用于印框文字。</p>
+          </details>
+          <details><summary>深色、主题和横屏</summary>
+            <p class="hint">在「设置 → 外观」选择跟随系统、浅色或深色，也可更换界面配色。选择「锁定横屏」可同时看到左边的预览和右边的设置。界面配色与成图的印框颜色各自设置。</p>
+          </details>
+          <details><summary>预览、裁切和精确输入</summary>
+            <p class="hint">在「设置 → 预览与输出」调整竖屏预览高度或横屏预览宽度。横屏时，左边固定预览，右边可在印框、水印、模板和照片之间切换。点「全屏」或「裁切」查看成图或修改原图范围。滑杆横拖改数值，也可点数值框输入小数。</p>
+          </details>
+          <details><summary>相机品牌、胶卷和自定义 Logo</summary>
+            <p class="hint">在「水印 → 相机标志和拍摄信息」可自动显示品牌，也可手选品牌、上传 Logo、填写机型和选择胶卷。开启「显示拍摄日期和时间」会把原片记录的时间印在照片上，缺少原片时间的照片留空。「水印 → 签名」可单独填写签名文字。</p>
+          </details>
+          <details><summary>RAW、导出格式和拍摄信息</summary>
+            <p class="hint">「选照片或 RAW」可直接打开支持的 RAW 原片。保存栏可选 JPG、PNG 或 WebP。「保留照片信息（EXIF）」用于把原片的常用拍摄参数写入成图。后期 JPG 还可配对 Nikon NEF 补回拍摄信息。</p>
+          </details>
+          <details><summary>批量导入和导出</summary>
+            <p class="hint">一次可以选多张照片或 RAW。每张照片保留自己的印框和裁切，点「选择」可勾选后一起导出。需要统一样式时用「印框 → 统一全部照片的印框」。较小的成图可以在「设置 → 预览与输出」选择分享尺寸。</p>
+          </details>
+          <details><summary>预设和 Lightroom 分享</summary>
+            <p class="hint">用「存为预设」保存常用印框。选择「默认印框（内置）」并点「套用」，可以随时恢复默认印框。「设置 → 预设管理」可导出或导入预设。Lightroom 修完图后，点「分享」并选择「Skyline PhotoFrame」。如果无法读取部分照片，可先保存成图，再点「重新选照片」。</p>
+          </details>
+        </div>
+    </section>
+    <section class="settings settings-page" data-settings-panel="about" aria-label="关于Skyline PhotoFrame" hidden>
+      <dl class="about-info">
+        <div><dt>应用版本</dt><dd id="about-version"></dd></div>
+        <div><dt>致谢原作者</dt><dd>ggchivalrous / yiyin (GPL-3.0 desktop source)</dd></div>
+        <div><dt>Android 版作者</dt><dd>skylinejoin (unofficial independent Android port)</dd></div>
+        <div><dt>开源许可</dt><dd>GNU GPL v3</dd></div>
+        <div><dt>字体致谢</dt><dd>System fonts / user-imported fonts</dd></div>
+      </dl>
+      <section class="version-history" aria-labelledby="changelog-title">
+        <h3 id="changelog-title">开发日志</h3>
+        <details><summary>1.0.1</summary>
+          <p>导入和导出使用更清楚的进度条，处理结束后停留在 100% 再收起。重新打开设置会收起上次展开的项目。</p>
+        </details>
+        <details><summary>1.0.0 · Android 首个正式版</summary>
+          <p>逐张编辑和批量导出正式发布。合并重复刷新，批量 RAW 复用解码器，相同成图重复保存时复用已编码文件。补全历史版本和字体致谢。</p>
+        </details>
+        <details><summary>1.6.0-android.19 · 发布前测试</summary>
+          <p>逐张记住印框和文字样式，增加统一印框、分享尺寸、日期和签名样式及三个内置风格。大 JPG 可直接生成预览尺寸的位图。</p>
+        </details>
+        <details><summary>1.6.0-android.18</summary>
+          <p>横屏增加分类和预览宽度调整。加入关于页面、版本记录、导入与导出进度，以及勾选多张照片一起导出。</p>
+        </details>
+        <details><summary>1.6.0-android.17</summary>
+          <p>高度和姿态支持自动识别和逐张手填。加入内置默认印框。</p>
+        </details>
+        <details><summary>1.6.0-android.16</summary>
+          <p>重新归类设置、水印和签名，新增拍摄日期和时间水印。</p>
+        </details>
+        <details><summary>1.6.0-android.15</summary>
+          <p>分享导入支持部分成功反馈和重新选照片。</p>
+        </details>
+        <details><summary>1.6.0-android.14</summary>
+          <p>修复设置内下拉选项打开后不显示的问题，加入选项搜索。</p>
+        </details>
+        <details><summary>1.6.0-android.13</summary>
+          <p>继续调整下拉面板的深浅主题、分组显示和短选项的点选方式。</p>
+        </details>
+        <details><summary>1.6.0-android.12</summary>
+          <p>改进设置里的下拉选项，并将外观、主题和屏幕方向改为直接点选。</p>
+        </details>
+        <details><summary>1.6.0-android.11</summary>
+          <p>修复部分相册和 Lightroom 分享文件无法读取的问题，调整临时缓存。</p>
+        </details>
+        <details><summary>1.6.0-android.10</summary>
+          <p>新增高度、姿态和地平线水印，多品牌 Log 读取，深色模式、四种主题及横屏编辑。</p>
+        </details>
+        <details><summary>1.6.0-android.9</summary>
+          <p>加入相机铭牌、品牌和胶卷水印、EXIF 开关、PNG 与 WebP 导出，并改进预览高度调整。</p>
+        </details>
+        <details><summary>1.6.0-android.8</summary>
+          <p>加入保存、套用、导入和导出预设，改进滑杆手势、小数输入、阴影和竖版裁切。</p>
+        </details>
+        <details><summary>1.6.0-android.7</summary>
+          <p>改进 Nikon NEF 的扩展 ISO 识别和保存。</p>
+        </details>
+        <details><summary>1.6.0-android.6</summary>
+          <p>加入 Lightroom 分享导入、全屏预览、照片裁切和更多内置字体。</p>
+        </details>
+        <details><summary>1.6.0-android.5</summary>
+          <p>加快 NEF 预览和照片切换，固定预览区，调参数时持续更新。</p>
+        </details>
+        <details><summary>1.6.0-android.4</summary>
+          <p>支持直接导入 Nikon NEF，加入模板、参数、字体编辑和自定义输出目录。</p>
+        </details>
+        <details><summary>1.6.0-android.3</summary>
+          <p>导出保留可读取的 EXIF，并可为后期 JPG 配对 NEF 补回相机信息。</p>
+        </details>
+        <details><summary>1.6.0-android.2</summary>
+          <p>修复澎湃 OS 上的系统栏启动兼容问题。</p>
+        </details>
+        <details><summary>1.6.0-android.1</summary>
+          <p>首个 Android 测试包，支持选图、印框预览和保存到相册。</p>
+        </details>
+      </section>
+    </section>
+    <section class="settings settings-page" data-settings-panel="reset" aria-label="恢复默认设置" hidden>
+      <p class="hint">将当前印框、模板、预览和导出选项恢复为默认值。</p>
+      <button id="reset-settings" class="plain-button" type="button">确认恢复</button>
+    </section>
+    </div>
+  </dialog>
+  <dialog id="preset-dialog" aria-labelledby="preset-dialog-title">
+    <div class="dialog-header"><h2 id="preset-dialog-title">存为预设</h2></div>
+    <form id="preset-form" class="editor">
+      <label id="preset-name-row">名称<input id="preset-name" type="text" maxlength="32" autocomplete="off" required></label>
+      <p id="preset-detail" class="hint" hidden></p>
+      <p id="preset-error" class="hint" role="alert" hidden></p>
+      <div class="reference-buttons">
+        <button id="cancel-preset" class="plain-button" type="button">取消</button>
+        <button id="confirm-preset" class="button" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="copy-style-dialog" aria-labelledby="copy-style-title">
+    <div class="dialog-header"><h2 id="copy-style-title">统一印框样式</h2></div>
+    <p id="copy-style-description" class="hint"></p>
+    <div class="reference-buttons">
+      <button id="cancel-copy-style" class="plain-button" type="button" autofocus>取消</button>
+      <button id="confirm-copy-style" class="button" type="button">应用到全部</button>
+    </div>
+  </dialog>
+  <dialog id="fullscreen-dialog" class="photo-dialog" aria-label="全屏预览">
+    <div class="dialog-header"><h2>印框预览</h2><button id="close-fullscreen" class="plain-button" type="button">返回</button></div>
+    <div class="photo-stage"><canvas id="fullscreen-preview" aria-label="全屏印框预览"></canvas></div>
+    <div class="dialog-actions">
+      <button id="fullscreen-crop" class="plain-button" type="button">裁切原图</button>
+    </div>
+  </dialog>
+  <dialog id="crop-dialog" class="photo-dialog" aria-labelledby="crop-title">
+    <div class="dialog-header"><h2 id="crop-title">裁切原图</h2><button id="cancel-crop" class="plain-button" type="button">取消</button></div>
+    <div id="crop-stage" class="photo-stage">
+      <canvas id="crop-preview" aria-label="拖动裁切框或四角来调整裁切范围" tabindex="0"></canvas>
+      <p id="crop-status" role="status"></p>
+    </div>
+    <div class="dialog-actions">
+      <label>裁切比例
+        <select id="crop-ratio">
+          <option value="">自由</option>
+          <option value="1">方形 1:1</option>
+          <optgroup label="竖版"><option value="0.6666666667">2:3</option><option value="0.75">3:4</option><option value="0.8">4:5</option><option value="0.5625">9:16</option></optgroup>
+          <optgroup label="横版"><option value="1.5">3:2</option><option value="1.7777777778">16:9</option></optgroup>
+        </select>
+      </label>
+      <button id="reset-crop" class="plain-button" type="button">复原</button>
+      <button id="apply-crop" class="button" type="button">应用</button>
+    </div>
+  </dialog>
+  <dialog id="metadata-dialog">
+    <h2>相机信息</h2>
+    <pre id="metadata-text"></pre>
+    <div class="reference-buttons">
+      <button id="copy-metadata" class="plain-button" type="button">复制信息</button>
+      <button id="close-metadata" class="plain-button" type="button">关闭</button>
+    </div>
+  </dialog>
+  <aside class="actions" aria-label="导出">
+    <div class="actions-inner">
+    <div class="actions-status">
+    <div id="share-feedback" class="share-feedback" hidden>
+      <p id="share-message" role="status"></p>
+      <button id="share-retry" class="plain-button" type="button" hidden>重新选照片</button>
+    </div>
+    <p id="status" role="status" aria-live="polite">照片在本机处理</p>
+    <div id="work-activity" class="work-activity" hidden>
+      <div class="work-heading">
+        <div class="work-copy" role="status"><strong id="work-title"></strong><span id="work-detail"></span></div>
+        <span id="work-percent" class="work-percent" aria-hidden="true"></span>
+      </div>
+      <div class="work-track" aria-hidden="true">
+        <span class="work-fill"></span><span class="work-sweep"></span>
+      </div>
+      <progress id="work-progress" class="visually-hidden" hidden></progress>
+    </div>
+    <div id="selection-actions" class="selection-actions" hidden>
+      <span id="selection-count" aria-live="polite"></span>
+      <button id="select-for-export-all" class="plain-button" type="button">全选</button>
+      <button id="cancel-export-selection" class="plain-button" type="button">取消</button>
+    </div>
+    </div>
+    <div class="actions-buttons">
+      <select id="output-format" aria-label="导出格式"><option value="jpeg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select>
+      <button id="save" class="button" disabled>保存到相册</button>
+      <button id="save-all" class="button secondary" hidden>保存全部</button>
+      <button id="save-selected" class="button" type="button" hidden disabled>导出选中</button>
+    </div>
+    </div>
+  </aside>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

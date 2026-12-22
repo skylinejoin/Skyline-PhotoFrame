@@ -1,0 +1,11 @@
+android/.build/
+android/web/node_modules/
+android/web/dist/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*signing-password*
+.env
+.env.*

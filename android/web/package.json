@@ -1,0 +1,16 @@
+{
+  "name": "skyline-photoframe-android",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "exifreader": "4.57.0",
+    "rawconvert-wasm": "0.1.1"
+  },
+  "devDependencies": {
+    "vite": "5.4.21"
+  }
+}
