@@ -1,17 +1,18 @@
 # Skyline PhotoFrame
 
-> **Android 1.0.0 独立正式版 / Android 1.0.0 independent release** · GPL-3.0 · Android 10+
+**简体中文** | [English](README.en.md)
+
+> **Android 1.0.0 独立正式版** · GPL-3.0 · Android 10+
 > 本项目为独立维护的非官方开源移植衍生版，不是官方壹印移动应用。正式签名 APK 与校验信息见 [GitHub Releases](https://github.com/skylinejoin/Skyline-PhotoFrame/releases)。
 
 Skyline PhotoFrame 是面向摄影爱好者的 Android 本地照片印框与拍摄参数水印工具。用户可以选择相机照片，在手机上完成预览、印框设计、EXIF 参数排版、裁剪和批量输出，不需要使用桌面软件完成每一步。项目支持多品牌 RAW 的本地导入与解码，包括 Nikon NEF、Canon CR2/CR3、Sony ARW、Fujifilm RAF 与 DNG（支持范围以实测与 LibRaw 能力为准），以及 Android 原生相册、文件与分享工作流。
 
-Skyline PhotoFrame is an independently maintained, unofficial Android port and derivative of the GPL-3.0 desktop project [ggchivalrous/yiyin](https://github.com/ggchivalrous/yiyin). Original project by ggchivalrous and contributors; Android port and mobile RAW workflow integration by skylinejoin. It is not affiliated with or endorsed by the official mobile app.
 
-## 项目状态 / Status
+## 项目状态
 
-| Project item | Status |
+| 项目 | 状态 |
 |---|---|
-| 公开源码 / Source | 1.0.0 independent release |
+| 公开源码 | 1.0.0 独立正式版 |
 | Android 原生及前端构建 | Windows 本机离线构建通过 |
 | 独立 Android 应用标识 | io.github.skylinejoin.photoframe |
 | 签名 APK、应用商店 | 独立正式签名，见 Releases；未上架应用商店 |
@@ -19,7 +20,7 @@ Skyline PhotoFrame is an independently maintained, unofficial Android port and d
 | 上游与许可证 | GPL-3.0，保留署名 |
 | 目标 Android | Android 10 (API 29) 及以上；构建目标 API 35 |
 
-## 功能 / Features
+## 功能
 
 - **本地导入**：支持系统文件选择器，JPEG、PNG、WebP 与多品牌 RAW；相机及 RAW 压缩格式支持情况取决于 LibRaw。
 - **RAW 工作流**：优先利用原 RAW 中内嵌 JPEG 做预览；必要时半分辨率解码；正式渲染使用 LibRaw WASM 全分辨率解码、相机白平衡、sRGB 转换。
@@ -30,11 +31,11 @@ Skyline PhotoFrame is an independently maintained, unofficial Android port and d
 - **Android 原生适配**：Java WebView 桥接，MediaStore 相册写入、系统文件选择器、目录选择与系统分享。
 - **字体与 Logo**：使用系统字体或用户自行导入有合法使用权的字体和图像；公开源码不打包相机品牌标志、上游应用图标和旧字体二进制。
 
-## 快速开始 / Quick start
+## 快速开始
 
-源码与签名 APK 通过 GitHub Releases 对应版本提供。当前候选已迁移为基于 LibRaw 0.22.1 的可重建单线程 WASM；已完成 LibRaw 对应源码的逐对象、三资产哈希重建验证及 RAW 真机验收；正式 APK 使用本项目独立 RSA 签名，校验信息见 TEST_REPORT.md。如果只想检查项目，先查看 [测试记录](TEST_REPORT.md)、[来源与版权](COPYRIGHT.md) 和 [第三方许可](THIRD_PARTY_NOTICES.md)。若具备 Android SDK，可以在 Windows 构建独立未签名 APK。
+源码与签名 APK 通过 GitHub Releases 对应版本提供。当前正式版已迁移为基于 LibRaw 0.22.1 的可重建单线程 WASM；已完成 LibRaw 对应源码的逐对象、三资产哈希重建验证及 RAW 真机验收；正式 APK 使用本项目独立 RSA 签名，校验信息见 TEST_REPORT.md。如果只想检查项目，先查看 [测试记录](TEST_REPORT.md)、[来源与版权](COPYRIGHT.md) 和 [第三方许可](THIRD_PARTY_NOTICES.md)。若具备 Android SDK，可以在 Windows 构建独立未签名 APK。
 
-### 安装与构建 / Installation
+### 安装与构建
 
 要求：
 - Windows PowerShell、Node.js 20+；
@@ -60,7 +61,7 @@ Skyline PhotoFrame is an independently maintained, unofficial Android port and d
 4. 单张保存或多张批量导出到 Android 相册/指定目录。
 5. 检查输出实际像素、方向、元数据与画质；保留原始照片。
 
-## 技术原理 / How it works
+## 技术原理
 
 ~~~mermaid
 flowchart TD
@@ -95,9 +96,9 @@ ExifReader 和上游共享 EXIF 格式化/默认模板/文字绘制模块负责�
 
 高画质档设定长边最大 9,000 像素、总面积最多 36,000,000 像素；分享档长边最大 2,048 像素。实际结果受原图、印框、裁剪和设备可用资源影响。
 
-## 项目导航 / Repository layout
+## 项目导航
 
-| Path | Purpose |
+| 路径 | 用途 |
 |---|---|
 | android/src/ | Android Java 与平台接口 |
 | android/web/ | 移动端 UI、RAW、照片处理、EXIF 与导出 |
@@ -113,13 +114,13 @@ ExifReader 和上游共享 EXIF 格式化/默认模板/文字绘制模块负责�
 | DISCLAIMER.md | 非官方声明、数据与安全说明 |
 | TEST_REPORT.md | 实际测试证据 |
 
-## 来源与贡献 / Origin and attribution
+## 来源与贡献
 
 本项目基于公开桌面项目 [ggchivalrous/yiyin](https://github.com/ggchivalrous/yiyin) 的 [02fdef0](https://github.com/ggchivalrous/yiyin/commit/02fdef01d198354a72897d7693b24269a9428b24) 提交。保留其 GPL-3.0、上游作者及贡献者版权。Android 移植、原生桥接、RAW 工作流集成及移动端处理适配由 skylinejoin 维护。上游已有的算法、默认模板及第三方 LibRaw 不被声明为原创。
 
 这个独立项目仅使用公开桌面代码以及相应 Android 适配成果；不是上游商业移动应用的破解或复制，不包含其闭源移动端代码或商标图标。采用独立品牌、包名和图标，保留贡献和来源说明。
 
-## 测试 / Verification
+## 测试
 
 2026-12-22 公开候选版实测：22 项 Node 语法检查通过、离线 npm 恢复 14 个依赖包、Vite 144 模块编译通过、JDK17/SDK35 本机生成未签名 APK 并用 aapt2 核对新包名。见 [TEST_REPORT.md](TEST_REPORT.md)。
 
@@ -134,7 +135,7 @@ ExifReader 和上游共享 EXIF 格式化/默认模板/文字绘制模块负责�
 - 多照片队列、保存目录权限撤销、相册及系统分享；
 - 更广泛的安装升级和不同设备签名安装回归。
 
-## 常见问题与限制 / Troubleshooting
+## 常见问题与限制
 
 - 不能安装未签名 APK：这是构建验证用产物，需独立测试签名。
 - RAW 无法读取：检查相机型号、RAW 压缩方式和 LibRaw 支持；不是所有 RAW 都已实测。
@@ -142,13 +143,12 @@ ExifReader 和上游共享 EXIF 格式化/默认模板/文字绘制模块负责�
 - 元数据缺失：文件原本缺少字段或解析失败时应如实检查；印框文字不能证明原始 EXIF 完整。
 - 不要覆盖原始照片、使用未授权图标或把本项目当作官方壹印应用。
 
-## 路线 / Roadmap
+## 路线
 
-1. 完成 Android 原生独立包回归。
-2. 补齐合成图片与授权 RAW 测试夹具、方向与批量回归。
-3. 审核第三方对应源码及重建材料，再决定正式签名 APK 的发布。
-4. 以准确的画质、内存、兼容性实测记录推动版本更新，不宣称尚未验证的功能或性能。
+1. v1.0.0 已完成独立签名 APK、对应源码重建核验和已列出的真机验收。
+2. 后续补充更多相机格式、设备、EXIF 方向与批量回归场景。
+3. 以真实的画质、内存、兼容性实测记录推动版本更新，不将尚未验证的功能或性能写成已通过。
 
-## 许可与免责声明 / License and disclaimer
+## 许可与免责声明
 
 GPL-3.0，原上游作者版权保留，移动端贡献按同一许可证公开。第三方组件遵循各自许可，详情见 [COPYRIGHT.md](COPYRIGHT.md)、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)、[LICENSE](LICENSE) 和 [DISCLAIMER.md](DISCLAIMER.md)。本项目与相机厂家、原作者的官方移动产品或应用商店没有合作或背书关系。
